@@ -1,0 +1,248 @@
+{
+  "id": "the-clock-that-ran-backwards",
+  "title": "The Clock That Ran Backwards",
+  "band": "y3",
+  "topic": "Mysteries",
+  "cloth": "gold",
+  "coverPage": 1,
+  "endPage": 9,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "The town clock was wrong again.\nEvery evening it was right. And every morning it was one hour slow. Nobody could understand it. People missed their buses. The baker put his bread out late, and the school bell rang when it should have been maths.",
+    "Every morning, Mr Bell climbed the tower and put the clock right.\n\"I can't think how it happens,\" he said to the Mayor.\nBut he went a little pink when he said it, and only Nura saw.\nNura saw most things. She kept a list.",
+    "A clock can be slow because it's tired. But then it gets slower all day, a little bit at a time.\nThis clock lost one hour. It was always one, and it was always in the night.\nThat isn't a tired clock, thought Nura. That's somebody's hand.",
+    "So that night, she stayed awake to listen. It wasn't very hard. Her baby brother, Sami, was awake as well. He was always awake.\nAt midnight, the clock struck twelve. Nura counted.\nShe waited, and she listened, and she said her seven times table to keep awake.\nAnd one hour later, it struck twelve again.",
+    "There had been two midnights.\nNobody had stolen an hour. Somebody had made one. Every night, when the whole town was asleep, they turned the clock back, and there was the same hour, all over again, as good as new.\nBut who was it for?",
+    "An hour in the night is no use to you if you're asleep. You don't even notice it.\nSo it had to be for somebody who was awake.\nNura made a new list. Who is awake at midnight?",
+    "The baker wasn't. \"I get up at four,\" he said, and he yawned.\nThe night nurse was. \"But if somebody gave me one more hour,\" she said, \"it would be one more hour of work!\"\nThe owl in the churchyard might have been. Nura put it down with a question mark.",
+    "That left only one way to find out.\nNura told Mum where she was going, and after school she climbed the tower. There were two hundred and twelve steps.\nMr Bell was at the top, in a room full of wheels, eating a sandwich by himself.\n\"Ah,\" said Mr Bell. \"I thought it would be you.\"",
+    "\"Two midnights,\" said Nura.\nMr Bell put down his sandwich. He didn't look pink now. He only looked glad that somebody knew.\n\"Come and see,\" he said.",
+    "\"I come up at night to oil the wheels. And I look out, and I see all the lights in the town go off, one after another. It's a lovely thing to see.\nBut there's one light that never goes off. It was on all last winter. It's on all night, every night.\"",
+    "\"I don't know who it is,\" said Mr Bell. \"But I know what it is to be awake when nobody else is. I can't go and help. I'm only the clock man. Time is the only thing that I've got.\nSo I give them a bit more of it. I think perhaps they can have a rest.\"",
+    "He had drawn a ring on the glass in chalk, to show where the light was.\nNura put her eye to the ring, and looked out.\nShe saw the last house on the hill. She saw a crooked chimney with a nest on it. She saw yellow curtains.",
+    "Nura didn't say anything for some time.\n\"That's my house,\" she said.\nShe thought about Mum, who walked up and down, up and down, all night long, singing the same song to Sami. And she thought about one hour, every night, when he did go quiet, and Mum sat down in the big chair and shut her eyes.",
+    "\"Is it any help?\" said Mr Bell.\n\"Yes,\" said Nura. \"It's the best hour there is.\"\nSo they made a plan. Mr Bell would put the clock right before breakfast, and not after it. Then nobody would miss the bus.\nAnd Nura crossed out the owl.",
+    "The winter went by, and the spring came. Sami got two teeth and then four.\nAnd one night, Mr Bell looked out through the chalk ring, and he couldn't see a light. He cleaned the glass. He looked again.\nThe last house on the hill was asleep.",
+    "So that night there was only one midnight.\nThe next evening, Mr Bell sat on his stool. He had plenty of time now, and nobody to give it to.\nThen there was a knock.\nIt was Nura, and Mum, and Sami. They had a pot of soup, and a lamp.\n\"We owe you some hours,\" said Mum.",
+    "The clock is nearly always right these days.\nBut if you wake up in the night, and you hear it strike twelve, and then, a good while later, you hear it strike twelve again, don't worry. It isn't broken.\nTurn over, and go back to sleep.\nIt's for somebody."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "inset-right",
+    "left",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left"
+  ],
+  "newWords": {
+    "understand": {
+      "phonics": [
+        "un",
+        "der",
+        "stand"
+      ]
+    },
+    "missed": {
+      "phonics": [
+        "m",
+        "i",
+        "ss",
+        "ed"
+      ]
+    },
+    "nura": {
+      "phonics": [
+        "nu",
+        "ra"
+      ]
+    },
+    "tired": {
+      "phonics": [
+        "t",
+        "ired"
+      ]
+    },
+    "somebody's": {
+      "phonics": [
+        "some",
+        "bod",
+        "y's"
+      ]
+    },
+    "stayed": {
+      "phonics": [
+        "s",
+        "t",
+        "ay",
+        "ed"
+      ]
+    },
+    "brother": {
+      "phonics": [
+        "bro",
+        "ther"
+      ]
+    },
+    "sami": {
+      "phonics": [
+        "sa",
+        "mi"
+      ]
+    },
+    "struck": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "u",
+        "ck"
+      ]
+    },
+    "midnights": {
+      "phonics": [
+        "mid",
+        "nights"
+      ]
+    },
+    "stolen": {
+      "phonics": [
+        "sto",
+        "len"
+      ]
+    },
+    "churchyard": {
+      "phonics": [
+        "church",
+        "yard"
+      ]
+    },
+    "mark": {
+      "phonics": [
+        "m",
+        "ar",
+        "k"
+      ]
+    },
+    "glad": {
+      "phonics": [
+        "g",
+        "l",
+        "a",
+        "d"
+      ]
+    },
+    "oil": {
+      "phonics": [
+        "oi",
+        "l"
+      ]
+    },
+    "perhaps": {
+      "phonics": [
+        "per",
+        "haps"
+      ]
+    },
+    "show": {
+      "phonics": [
+        "sh",
+        "ow"
+      ]
+    },
+    "nest": {
+      "phonics": [
+        "n",
+        "e",
+        "s",
+        "t"
+      ]
+    },
+    "curtains": {
+      "phonics": [
+        "cur",
+        "tains"
+      ]
+    },
+    "breakfast": {
+      "phonics": [
+        "break",
+        "fast"
+      ]
+    },
+    "spring": {
+      "phonics": [
+        "s",
+        "p",
+        "r",
+        "i",
+        "ng"
+      ]
+    },
+    "teeth": {
+      "phonics": [
+        "t",
+        "ee",
+        "th"
+      ]
+    },
+    "cleaned": {
+      "phonics": [
+        "c",
+        "l",
+        "ea",
+        "n",
+        "ed"
+      ]
+    },
+    "stool": {
+      "phonics": [
+        "s",
+        "t",
+        "oo",
+        "l"
+      ]
+    },
+    "owe": {
+      "phonics": [
+        "owe"
+      ]
+    },
+    "worry": {
+      "phonics": [
+        "worr",
+        "y"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, for a child of about eight: full of character, never babyish. Simple backgrounds, no readable letters or numbers anywhere. A small old town on a hill, in autumn, with crooked roofs, chimneys and a tall stone clock tower in the middle. Gold light by day, deep blue by night. Nura is nine, with brown skin, two short dark bunches, a red duffel coat and a pencil behind her ear. She looks tired but very awake. Mum has brown skin, a long dark plait, a soft grey dressing gown and dark rings under her eyes. Sami is a fat, cheerful baby with one curl, in a yellow sleepsuit. They live in the last house on the hill, which has yellow curtains and a crooked chimney with a bird's nest on it: those two things must be the same every time, because they are the clue. Mr Bell, who looks after the clock, is small and round, with a bald head, a green waistcoat with many pockets, and a kind, lonely face. The clock has a large round face of pale milky glass, and the hands can be seen from inside, back to front. The clock face shows marks, not numbers.",
+  "pictures": {
+    "p01": "The old town in the morning, with the tall clock tower in the middle. In the square below, people run in all directions with toast, bags and one shoe on. This is the title page picture too.",
+    "p02": "Mr Bell, on the tower steps with an oil can, talks to a very tall, cross Mayor. His cheeks are pink. Nura, in the crowd, looks at him over the top of a small notebook.",
+    "p03": "Nura, big and whole, on plain cream, sits on the edge of a stone fountain with her notebook on her knees, and looks up at the clock. Her notebook shows a row of small drawings of clock faces.",
+    "p04": "Nura sits up in bed in the dark, with her fingers held up to count. Through the yellow curtains we can see the clock tower, far away, and the moon.",
+    "p05": "A dreamlike picture: the big pale clock face over the sleeping town, and a small hand gently pushing its long hand backwards. Two moons hang in the sky, side by side.",
+    "p06": "Nura at the kitchen table at breakfast, writing. Behind her, Mum is asleep standing up, with a baby on her arm and a spoon in her hand.",
+    "p07": "Three small scenes side by side: the baker yawns over a tray of bread, the night nurse rides home on her bicycle at sunrise, and a fat brown owl looks down from a stone wall.",
+    "p08": "Inside the clock tower. Great brass wheels turn slowly in the gold light from the milky glass face. Mr Bell sits on a small stool with half a sandwich. Nura, out of breath, has just come up through the floor.",
+    "p09": "Mr Bell holds out his hand to Nura, in front of the huge, glowing clock face. We see its two great hands from behind, black against the light.",
+    "p10": "Mr Bell's memory: the whole town from high up at night, dark blue, roof after roof. Far away, at the top of the hill, is one tiny square of yellow light.",
+    "p11": "Mr Bell with his hand on a big brass wheel, looking a little shy. In the many pockets of his waistcoat are small tools, a biscuit, and one dried flower.",
+    "p12": "Through a small chalk ring on the clock's glass, in the gold afternoon: the last house on the hill, tiny and clear, with a crooked chimney, a bird's nest and yellow curtains.",
+    "p13": "Night, in the front room behind the yellow curtains. One lamp is on. Mum has fallen asleep in a big chair, with Sami asleep on her shoulder at last. Through the gap in the curtains, the clock tower.",
+    "p14": "Nura and Mr Bell shake hands in front of the turning wheels, and share the other half of the sandwich. Her notebook lies open on the floor beside them.",
+    "p15": "Mr Bell, in his nightcap, with his nose against the glass of the great clock. The whole blue town below is dark, all the way to the top of the hill. He is smiling, and a little bit sad.",
+    "p16": "The little door in the clock room floor is open. Nura climbs out first, with a lamp, then Mum with a pot wrapped in a towel, and Sami on her back, wide awake and delighted with the wheels. Mr Bell stands up with his hands on his cheeks.",
+    "p17": "The sleeping town under a wide, calm, dark blue sky. The clock face glows like a second moon. Somewhere among all the dark roofs, in a different street this time, is one small yellow window."
+  }
+}

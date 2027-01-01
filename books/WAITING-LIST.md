@@ -21,6 +21,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Emperor's New Clothes · Year 2 · Tales everyone knows
 - Exactly Plays Hide and Seek · Year 3 · Strange and funny · Exactly
 - The Hump That Took a Week · Year 3 · Strange and funny · Slow Street
+- The Clock That Ran Backwards · Year 3 · Mysteries
 
 ## Kas's ideas
 
@@ -39,7 +40,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Alice in Wonderland · Year 6 · Tales everyone knows
 - The Three Billy Goats Gruff · Year 1 · Tales everyone knows
 - Inside a Beehive · Year 2 · The real world
-- The Clock That Ran Backwards · Year 3 · Mysteries
 - Theseus and the Minotaur · Year 4 · Tales everyone knows
 - The Island of Machines · Year 5 · Mysteries
 - Inside the Storm · Year 6 · The real world
