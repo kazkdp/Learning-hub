@@ -1,0 +1,190 @@
+{
+  "id": "exactly-makes-breakfast",
+  "title": "Exactly Makes Breakfast",
+  "band": "y2",
+  "topic": "Strange and funny",
+  "series": "Exactly",
+  "cloth": "gold",
+  "coverPage": 3,
+  "endPage": 13,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "It was Dad's birthday, and he was still asleep.\n\"Let's make his breakfast,\" said Priya. \"Tea, and an egg, and toast with jam.\"\n\"I will do exactly that,\" said Exactly.",
+    "Priya made the toast. Pop!\n\"Please put the jam on the toast,\" she said.\nExactly picked up the jam, and he put it on the toast.\nThe lid was still on.",
+    "The toast was very flat now. Priya made some more.\n\"Take the lid off first,\" she said.\nSo Exactly took the lid off. Then he put the jar on the toast.",
+    "\"No, no,\" said Priya. \"The jam has to come out of the jar. Put it all over the toast.\"\n\"I will do exactly that,\" said Exactly.\nHe put jam on the top. He put jam on the bottom. He put jam on all the edges.",
+    "\"Can you crack an egg?\" said Priya.\n\"Yes,\" said Exactly.\nHe gave an egg one small tap. It had one thin crack in it. Then he put it back in the box.",
+    "\"Then please watch the kettle,\" said Priya.\nExactly watched the kettle. It began to hiss. It began to shake. It began to scream.\n\"It's boiling!\" said Priya.\n\"Yes,\" said Exactly. \"I saw.\"",
+    "Priya sat down on the floor. She wanted to be cross with him, but she couldn't.\n\"I'm doing it again,\" she said. \"You do what I say. I don't say what I mean.\"",
+    "So she drew it. She drew the egg, and the bowl, and the pan. She drew the knife, and the jam, and the top of the toast. She drew everything in order, and she left nothing out.",
+    "Exactly looked at the drawings. Then he did them all, one by one.\nThe tea was hot. The egg was round. The toast had jam on the top, and only on the top.\nIt was perfect.",
+    "\"Now Dad has to have his breakfast in bed,\" said Priya. \"You do that. I'll go and find his card.\"\nShe was in a hurry. She didn't draw that bit.\n\"I will do exactly that,\" said Exactly.",
+    "Priya was looking for the card when she heard a noise on the stairs.\nBump.\nBump.\nBump.\nIt was coming down.",
+    "Down the stairs came the bed.\nUnder the bed came Exactly.\nAnd in the bed was Dad, and he was still asleep.",
+    "Dad opened one eye. He saw the cooker. He saw the kettle.\n\"Am I in the kitchen?\" said Dad.\n\"Happy birthday!\" said Priya.\n\"You are having breakfast in bed,\" said Exactly. \"The breakfast was in here. The bed was not.\"",
+    "They all got in. Dad found that he could reach the toast, and the jam, and the biscuits, and he never had to get up once.\n\"Why doesn't everybody do this?\" said Dad.",
+    "That night, Dad went up to bed. Then he came down again.\n\"Exactly,\" he said, \"would you please take...\"\nHe stopped. He thought about it very hard.\n\"Priya,\" said Dad, \"can I borrow your pencil?\""
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset"
+  ],
+  "newWords": {
+    "dad's": {
+      "phonics": [
+        "d",
+        "a",
+        "d",
+        "'s"
+      ]
+    },
+    "birthday": {
+      "phonics": [
+        "birth",
+        "day"
+      ]
+    },
+    "let's": {
+      "phonics": [
+        "let",
+        "'s"
+      ]
+    },
+    "breakfast": {
+      "phonics": [
+        "break",
+        "fast"
+      ]
+    },
+    "pop": {
+      "phonics": [
+        "p",
+        "o",
+        "p"
+      ]
+    },
+    "jar": {
+      "phonics": [
+        "j",
+        "ar"
+      ]
+    },
+    "edges": {
+      "phonics": [
+        "edg",
+        "es"
+      ]
+    },
+    "kettle": {
+      "phonics": [
+        "kett",
+        "le"
+      ]
+    },
+    "hiss": {
+      "phonics": [
+        "h",
+        "i",
+        "ss"
+      ]
+    },
+    "shake": {
+      "phonics": [
+        "sh",
+        "a-e",
+        "k"
+      ]
+    },
+    "scream": {
+      "phonics": [
+        "s",
+        "c",
+        "r",
+        "ea",
+        "m"
+      ]
+    },
+    "boiling": {
+      "phonics": [
+        "boil",
+        "ing"
+      ]
+    },
+    "cross": {
+      "phonics": [
+        "c",
+        "r",
+        "o",
+        "ss"
+      ]
+    },
+    "knife": {
+      "phonics": [
+        "kn",
+        "i-e",
+        "f"
+      ]
+    },
+    "drawings": {
+      "phonics": [
+        "draw",
+        "ings"
+      ]
+    },
+    "cooker": {
+      "phonics": [
+        "cook",
+        "er"
+      ]
+    },
+    "having": {
+      "phonics": [
+        "hav",
+        "ing"
+      ]
+    },
+    "biscuits": {
+      "phonics": [
+        "bis",
+        "cuits"
+      ]
+    },
+    "borrow": {
+      "phonics": [
+        "borr",
+        "ow"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil, few objects, simple backgrounds, no letters or numbers anywhere. Use the same characters and house as Exactly (see `books/exactly/hero.webp` and its pictures). Exactly is the tall, slim robot in smooth cream and warm yellow metal, with a round head, two round dark eyes, a small straight mouth, and a neat brass ring on each wrist. He is always calm and polite, and the pictures never laugh at him. Priya is seven, with light brown skin, long dark hair in one plait, and here she wears green pyjamas. Dad has light brown skin, short dark hair, a beard, and blue striped pyjamas. The kitchen is small, warm and sunny, with a wooden table, a red kettle and a white cooker. The jam is strawberry, bright red, in a round glass jar with a red lid. Dad's bed is a plain wooden one with a big yellow quilt. The other Exactly, made of a tall brown box with a saucepan head, stands quietly in a corner of the kitchen.",
+  "pictures": {
+    "p01": "Early sun in the kitchen. Priya, in her pyjamas, whispers up to Exactly with one finger on her lips. The other Exactly stands in the corner.",
+    "p02": "A plate with one piece of toast. Standing on the toast, right in the middle, is a full jar of jam with its red lid on. Exactly's long metal hand is just letting go of it.",
+    "p03": "Exactly, big and whole, on plain cream: he holds the red lid politely in one hand, and with the other he points to an open jam jar standing on a piece of toast. This is the title page picture too.",
+    "p04": "Exactly holds up a piece of toast that is completely red and shining on every side, between one finger and one thumb. A long, slow drip of jam hangs from it. Priya stares.",
+    "p05": "Close up: a box of six brown eggs. One of them has one neat, thin crack. Exactly's hand closes the lid of the box very carefully.",
+    "p06": "Exactly bends down with his face close to a red kettle, which is puffing out clouds of steam. He is very calm. Priya runs in from the side.",
+    "p07": "Priya sits on the kitchen floor with her chin in her hands and a dot of jam on her nose. Exactly stands beside her, waiting, with his hands folded.",
+    "p08": "Close up of Priya's hand with a pencil. On the long strip of paper is a row of small, clear drawings: an egg, a bowl, a pan, a jar, a knife, and a piece of toast with jam on top only. No words or numbers.",
+    "p09": "Exactly stands proudly beside a tray with a steaming cup of tea, a neat fried egg, and toast with jam. The strip of drawings hangs over his arm.",
+    "p10": "Priya runs out of the door with her plait flying. Exactly looks at the breakfast on the table. Then he looks up at the ceiling, thinking.",
+    "p11": "Priya on her hands and knees by a chest of drawers in the living room, with the card in her hand. She has turned to look at the open door and the bottom of the stairs, where there is a large shadow.",
+    "p12": "The staircase from the side: Exactly walks down with the whole wooden bed held flat and steady over his head. Dad is asleep in it, with the yellow quilt up to his beard.",
+    "p13": "The bed fills the kitchen, next to the table. Dad sits up in it with wild hair and one eye open. Exactly stands at the end of the bed like a good waiter, with the tray.",
+    "p14": "Dad, Priya and Exactly sit in a row in the bed in the kitchen, under the yellow quilt. Dad reaches out for the biscuit tin. Crumbs everywhere. Exactly holds his cup politely, empty.",
+    "p15": "Night. Dad stands in the kitchen in his pyjamas with one hand out for the pencil, looking at the bed by the table. Priya, already smiling, holds out the pencil. Exactly waits, ready to help."
+  }
+}

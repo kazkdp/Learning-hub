@@ -14,6 +14,8 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Story ready
 
+- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly
+
 ## Kas's ideas
 
 ## From the plan
@@ -88,7 +90,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Button With No Number · Year 3 · Strange and funny · Juno and the Lift
 - The Comet With No Tail · Year 4 · Strange and funny · The Comet Yard
 - Night Bus Nine in the Bus Wash · Year 1 · Strange and funny · Night Bus Nine
-- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly
 - Night Bus Nine and the Echo · Year 1 · Strange and funny · Night Bus Nine
 - The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
 
