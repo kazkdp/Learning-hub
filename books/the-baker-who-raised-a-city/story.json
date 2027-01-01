@@ -5,6 +5,21 @@
   "topic": "Strange and funny",
   "cloth": "gold",
   "coverPage": 1,
+  "cover": {
+    "page": 1,
+    "ground": "#6D2634",
+    "ink": "#FFEAB3",
+    "title": [
+      "The Baker Who",
+      "Raised a City"
+    ],
+    "letters": "storybook",
+    "zoom": 1.48,
+    "x": 0.65,
+    "y": 0.47,
+    "floor": 0.85
+  },
+  "endPage": 18,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "The city of Leaven was made of dough, and every morning it rose.\nFirst the doorsteps swelled. Then the walls came up, soft and slow, and the windows opened in them like yawns. The roofs grew round. By seven o'clock, the clock tower was standing, a little to the left, and people could go to work.",

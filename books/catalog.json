@@ -326,6 +326,19 @@
       "endPage": 18,
       "cover": "books/ten-minutes-to-space/cover.webp",
       "book": "books/ten-minutes-to-space/book.json"
+    },
+    {
+      "id": "the-baker-who-raised-a-city",
+      "title": "The Baker Who Raised a City",
+      "band": "y6",
+      "pageCount": 21,
+      "topic": "Strange and funny",
+      "cloth": "gold",
+      "ground": "#6D2634",
+      "ink": "#FFEAB3",
+      "endPage": 18,
+      "cover": "books/the-baker-who-raised-a-city/cover.webp",
+      "book": "books/the-baker-who-raised-a-city/book.json"
     }
   ]
 }
