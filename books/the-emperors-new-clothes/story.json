@@ -1,0 +1,271 @@
+{
+  "id": "the-emperors-new-clothes",
+  "title": "The Emperor's New Clothes",
+  "band": "y2",
+  "topic": "Tales everyone knows",
+  "source": "Hans Christian Andersen, The Emperor's New Clothes (1837)",
+  "cloth": "clay",
+  "coverPage": 1,
+  "endPage": 13,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "There was once an Emperor who loved clothes.\nHe had a coat for the morning and a coat for the afternoon. He had a hat for going up the stairs and a hat for coming down.",
+    "Wilf looked after the Emperor's buttons.\nWilf had one habit. When he looked at a thing, he said what it was.\n\"You have egg in your beard,\" said Wilf.\n\"Hush!\" said everybody else. They had seen it too.",
+    "One day, two men came to the palace with a very big bag.\n\"We make the best cloth in the world,\" they said. \"It is as light as air. And only clever people can see it. If you are silly, you will see nothing at all.\"",
+    "\"I must have some!\" said the Emperor.\nHe gave them a big room, and a big bag of gold.\nThe two men sat down and began to work. Clack, clack, clack.\nThere was nothing there.",
+    "The Emperor sent his oldest helper to have a look.\nThe old man looked. He put on his glasses, and looked again.\nI can't see it, he thought. Am I silly?\n\"Beautiful!\" he said, very loudly.",
+    "The Emperor sent the cook, and then he sent the captain.\n\"Beautiful!\" they said.\nWilf came in with his box of buttons, and looked for a place to put them.\n\"Where is it?\" said Wilf.\n\"Hush!\" said everybody.",
+    "Then the Emperor came to see it himself.\nHe saw two men and some air. He went cold all over.\nI can't see it, he thought. And I'm the Emperor!\n\"Beautiful,\" he said, in a small voice. \"I will wear it on Saturday.\"",
+    "On Saturday, the two men held up their empty hands.\n\"Here are the trousers. Here is the coat. And this is the cloak. Please don't tread on it.\"\nSo the Emperor took off all his real clothes, right down to his vest and his long red pants.",
+    "They pulled up nothing. They did up no buttons.\n\"How do I look?\" said the Emperor.\nEverybody looked at somebody else.\n\"Beautiful!\" they said.",
+    "Two boys bent down and picked up the end of the cloak that wasn't there.\nThe drums began. The doors opened.\nAnd out went the Emperor, into the street.",
+    "The whole city had come to see.\nEverybody saw a man in his vest. And everybody thought, It must be only me.\nSo they all clapped. \"Beautiful!\" they shouted. \"What colours! What a long cloak!\"",
+    "Wilf was at the front. The Emperor stopped beside him.\nWilf looked at him, from the top to the bottom. Then he looked from the bottom to the top, to be sure.",
+    "\"He's in his vest,\" said Wilf.",
+    "It went very quiet.\n\"He is,\" said the baker. \"He's in his vest.\"\n\"He's in his vest,\" said the baker's wife.\nIt went all the way down the street, and all the way back up again. It felt lovely to say it.",
+    "The Emperor went as red as his pants. He looked for the two men. They had gone, and so had the gold.\n\"Did you all know?\" he said.\nNobody would look at him. Only Wilf did.\n\"Yes,\" said Wilf.",
+    "A cold breeze came down the street, and the Emperor began to shiver.\nSo Wilf took off his own coat, and gave it to him.\nIt came down as far as his elbows.",
+    "After that, the Emperor kept Wilf beside him, every day.\n\"Well, Wilf?\" he said. \"How do I look?\"\nWilf looked, from the top to the bottom, and from the bottom to the top.\n\"Warm,\" said Wilf.\nAnd he was."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "sky",
+    "centre",
+    "right",
+    "left",
+    "inset",
+    "right"
+  ],
+  "newWords": {
+    "emperor": {
+      "phonics": [
+        "em",
+        "per",
+        "or"
+      ]
+    },
+    "loved": {
+      "phonics": [
+        "l",
+        "o",
+        "v",
+        "ed"
+      ]
+    },
+    "clothes": {
+      "phonics": [
+        "c",
+        "l",
+        "o-e",
+        "th",
+        "s"
+      ]
+    },
+    "wilf": {
+      "phonics": [
+        "w",
+        "i",
+        "l",
+        "f"
+      ]
+    },
+    "emperor's": {
+      "phonics": [
+        "em",
+        "per",
+        "or",
+        "'s"
+      ]
+    },
+    "habit": {
+      "phonics": [
+        "hab",
+        "it"
+      ]
+    },
+    "beard": {
+      "phonics": [
+        "b",
+        "ear",
+        "d"
+      ]
+    },
+    "palace": {
+      "phonics": [
+        "pal",
+        "ace"
+      ]
+    },
+    "cloth": {
+      "phonics": [
+        "c",
+        "l",
+        "o",
+        "th"
+      ]
+    },
+    "silly": {
+      "phonics": [
+        "sill",
+        "y"
+      ]
+    },
+    "clack": {
+      "phonics": [
+        "c",
+        "l",
+        "a",
+        "ck"
+      ]
+    },
+    "sent": {
+      "phonics": [
+        "s",
+        "e",
+        "n",
+        "t"
+      ]
+    },
+    "oldest": {
+      "phonics": [
+        "old",
+        "est"
+      ]
+    },
+    "loudly": {
+      "phonics": [
+        "loud",
+        "ly"
+      ]
+    },
+    "cook": {
+      "phonics": [
+        "c",
+        "oo",
+        "k"
+      ]
+    },
+    "captain": {
+      "phonics": [
+        "cap",
+        "tain"
+      ]
+    },
+    "wear": {
+      "phonics": [
+        "w",
+        "ear"
+      ]
+    },
+    "trousers": {
+      "phonics": [
+        "trou",
+        "sers"
+      ]
+    },
+    "cloak": {
+      "phonics": [
+        "c",
+        "l",
+        "oa",
+        "k"
+      ]
+    },
+    "tread": {
+      "phonics": [
+        "t",
+        "r",
+        "ea",
+        "d"
+      ]
+    },
+    "vest": {
+      "phonics": [
+        "v",
+        "e",
+        "s",
+        "t"
+      ]
+    },
+    "boys": {
+      "phonics": [
+        "b",
+        "oy",
+        "s"
+      ]
+    },
+    "bent": {
+      "phonics": [
+        "b",
+        "e",
+        "n",
+        "t"
+      ]
+    },
+    "drums": {
+      "phonics": [
+        "d",
+        "r",
+        "u",
+        "m",
+        "s"
+      ]
+    },
+    "colours": {
+      "phonics": [
+        "col",
+        "ours"
+      ]
+    },
+    "he's": {
+      "phonics": [
+        "he",
+        "'s"
+      ]
+    },
+    "breeze": {
+      "phonics": [
+        "b",
+        "r",
+        "ee",
+        "ze"
+      ]
+    },
+    "shiver": {
+      "phonics": [
+        "shiv",
+        "er"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil, few objects, simple backgrounds, no letters or numbers anywhere. A small, bright, old-fashioned city with a palace, long ago, in no real country. Rich colours and funny, kind faces. The Emperor is large, pink and round, with a neat grey beard and a gold crown; he is vain but never nasty. Under his clothes he wears a white vest and long, baggy red pants down to his knees: from page 8 he is always in his vest, his red pants, his crown and his bare feet, and never in less. Wilf is eight, small and thin, with light brown skin, straight black hair, a patched brown coat, and a wooden box of buttons on a strap. He has a calm, serious face and looks carefully at everything. The two men are long and thin, in smart purple hats, with sly smiles. The loom is a big wooden frame, and it is always quite empty. Nothing is ever drawn where the cloth should be.",
+  "pictures": {
+    "p01": "The Emperor, splendid in a huge gold and blue coat, looks at himself in three tall mirrors. Behind him, doors open on rooms and rooms of clothes. This is the title page picture too.",
+    "p02": "Wilf, with his button box, looks up calmly at the Emperor, who has a neat bit of yellow egg in his beard. Four servants behind him have their fingers on their lips.",
+    "p03": "The two thin men in purple hats bow low. Between them is an enormous bag, which is open and quite empty.",
+    "p04": "The two men sit at a big wooden loom and wave their hands about over nothing. A fat bag of gold is on the floor between them. Sunlight shines straight through the empty frame.",
+    "p05": "A tiny old man with a long white beard and two pairs of glasses leans so close to the empty loom that his nose goes through it. One of the thin men smiles behind his hand.",
+    "p06": "The cook and the captain, side by side, smile too hard at the empty loom, each looking sideways at the other. Wilf holds one gold button up to the empty air.",
+    "p07": "The Emperor stands in front of the empty loom with a stiff smile and worried eyes. All the helpers behind him clap.",
+    "p08": "The Emperor in his white vest, baggy red pants, crown and bare feet, with one foot lifted to step into nothing. A great heap of his fine clothes is behind him. The two men hold out empty hands.",
+    "p09": "The Emperor turns in front of the mirror in his vest and pants, and the mirror shows just the same. Six helpers look sideways at each other.",
+    "p10": "The palace doors swing open on bright light. The Emperor marches out in his vest and red pants with his chin up. Two small boys walk behind him, carefully carrying nothing.",
+    "p11": "A long, happy, crowded street with flags. People clap and wave from windows and lamp posts. Look closely, and every face is a little bit worried.",
+    "p12": "A wide view with plain pale sky at the top. In the middle of the quiet street, the very large Emperor in his vest looks down, and the very small boy with the button box looks up.",
+    "p13": "Wilf, big and whole, on plain cream. He looks straight at us, quite calm, with one finger pointing out of the picture. He isn't rude, and he isn't laughing. He is only saying it.",
+    "p14": "The crowd, from the baker outwards: one by one, faces turn from worried to amazed to very happy, as each person tells the next.",
+    "p15": "The Emperor, alone in the middle of the road, holds his crown in his hands. All the people look at their shoes. Far away, two purple hats go over the top of a hill with a bag.",
+    "p16": "The Emperor, big and whole, on plain cream, in his vest and red pants, with a tiny patched brown coat stretched across his big shoulders, the sleeves ending at his elbows. He looks at Wilf with surprise and thanks.",
+    "p17": "The Emperor sits on his throne in a big, plain, woolly jumper, with the little patched coat hung on the back of the throne. Wilf stands beside him and looks at him carefully. Both of them are content."
+  }
+}

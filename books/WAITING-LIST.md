@@ -18,6 +18,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Missing Key · Year 2 · Mysteries · Ben
 - The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
 - Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
+- The Emperor's New Clothes · Year 2 · Tales everyone knows
 
 ## Kas's ideas
 
@@ -56,7 +57,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - How the Internet Works · Year 6 · The real world
 - Goldilocks and the Three Bears · Reception · Tales everyone knows
 - Rainy Day Rhymes · Year 1 · Poems and plays
-- The Emperor's New Clothes · Year 2 · Tales everyone knows
 - Volcanoes · Year 3 · The real world
 - Poems That Make a Shape · Year 4 · Poems and plays
 - The Way I See It · Year 5 · Feelings and new places
