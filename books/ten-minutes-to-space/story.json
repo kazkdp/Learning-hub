@@ -5,6 +5,21 @@
   "topic": "The real world",
   "cloth": "blue",
   "coverPage": 6,
+  "cover": {
+    "page": 6,
+    "ground": "#14294A",
+    "ink": "#FFF3C4",
+    "title": [
+      "Ten Minutes",
+      "to Space"
+    ],
+    "letters": "bold",
+    "zoom": 1.22,
+    "x": 0.48,
+    "y": 0.36,
+    "paper": true
+  },
+  "endPage": 18,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "The smallest member of the crew was called Hurry. He was a knitted tortoise, about as big as a bun. He hung on a string from the ceiling of the spacecraft, and he had one job to do.",

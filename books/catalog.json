@@ -313,6 +313,19 @@
       "endPage": 18,
       "cover": "books/the-keeper-of-slow-things/cover.webp",
       "book": "books/the-keeper-of-slow-things/book.json"
+    },
+    {
+      "id": "ten-minutes-to-space",
+      "title": "Ten Minutes to Space",
+      "band": "y5",
+      "pageCount": 20,
+      "topic": "The real world",
+      "cloth": "blue",
+      "ground": "#14294A",
+      "ink": "#FFF3C4",
+      "endPage": 18,
+      "cover": "books/ten-minutes-to-space/cover.webp",
+      "book": "books/ten-minutes-to-space/book.json"
     }
   ]
 }

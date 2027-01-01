@@ -1,0 +1,6156 @@
+{
+  "id": "ten-minutes-to-space",
+  "title": "Ten Minutes to Space",
+  "band": "y5",
+  "pageCount": 20,
+  "topic": "The real world",
+  "cloth": "blue",
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    {
+      "page": 1,
+      "image": "art/p01.webp",
+      "layout": "right",
+      "audio": "audio/p01.mp3",
+      "text": "The smallest member of the crew was called Hurry. He was a knitted tortoise, about as big as a bun. He hung on a string from the ceiling of the spacecraft, and he had one job to do.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 250,
+          "e": 360
+        },
+        {
+          "t": "smallest",
+          "k": "smallest",
+          "s": 360,
+          "e": 900
+        },
+        {
+          "t": "member",
+          "k": "member",
+          "s": 900,
+          "e": 1200
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1200,
+          "e": 1290
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1290,
+          "e": 1380
+        },
+        {
+          "t": "crew",
+          "k": "crew",
+          "s": 1380,
+          "e": 1700
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1700,
+          "e": 1850
+        },
+        {
+          "t": "called",
+          "k": "called",
+          "s": 1850,
+          "e": 2130
+        },
+        {
+          "t": "Hurry.",
+          "k": "hurry",
+          "s": 2130,
+          "e": 2610
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 3090,
+          "e": 3190
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3190,
+          "e": 3330
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3330,
+          "e": 3370
+        },
+        {
+          "t": "knitted",
+          "k": "knitted",
+          "s": 3370,
+          "e": 3750
+        },
+        {
+          "t": "tortoise,",
+          "k": "tortoise",
+          "s": 3750,
+          "e": 4330
+        },
+        {
+          "t": "about",
+          "k": "about",
+          "s": 4610,
+          "e": 4930
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 4930,
+          "e": 5060
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 5060,
+          "e": 5240
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 5240,
+          "e": 5360
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 5360,
+          "e": 5400
+        },
+        {
+          "t": "bun.",
+          "k": "bun",
+          "s": 5400,
+          "e": 5750
+        },
+        {
+          "t": "He",
+          "k": "he",
+          "s": 6270,
+          "e": 6410
+        },
+        {
+          "t": "hung",
+          "k": "hung",
+          "s": 6410,
+          "e": 6610
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6610,
+          "e": 6760
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6760,
+          "e": 6800
+        },
+        {
+          "t": "string",
+          "k": "string",
+          "s": 6800,
+          "e": 7300
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 7300,
+          "e": 7470
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7470,
+          "e": 7530
+        },
+        {
+          "t": "ceiling",
+          "k": "ceiling",
+          "s": 7530,
+          "e": 7980
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 7980,
+          "e": 8050
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8050,
+          "e": 8130
+        },
+        {
+          "t": "spacecraft,",
+          "k": "spacecraft",
+          "s": 8130,
+          "e": 9030
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9430,
+          "e": 9570
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 9570,
+          "e": 9640
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 9640,
+          "e": 9760
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 9760,
+          "e": 10050
+        },
+        {
+          "t": "job",
+          "k": "job",
+          "s": 10050,
+          "e": 10310
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 10310,
+          "e": 10410
+        },
+        {
+          "t": "do.",
+          "k": "do",
+          "s": 10410,
+          "e": 10790
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "image": "art/p02.webp",
+      "layout": "inset",
+      "audio": "audio/p02.mp3",
+      "text": "Space crews often take something small and soft with them. While the engines are pushing, it hangs straight and still on its string. But when they reach orbit, the string goes loose, and the toy floats away.\nThen everybody knows, without looking at a single dial, that they have arrived.",
+      "words": [
+        {
+          "t": "Space",
+          "k": "space",
+          "s": 100,
+          "e": 490
+        },
+        {
+          "t": "crews",
+          "k": "crews",
+          "s": 490,
+          "e": 860
+        },
+        {
+          "t": "often",
+          "k": "often",
+          "s": 860,
+          "e": 1140
+        },
+        {
+          "t": "take",
+          "k": "take",
+          "s": 1140,
+          "e": 1380
+        },
+        {
+          "t": "something",
+          "k": "something",
+          "s": 1380,
+          "e": 1730
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 1730,
+          "e": 2170
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2170,
+          "e": 2300
+        },
+        {
+          "t": "soft",
+          "k": "soft",
+          "s": 2300,
+          "e": 2650
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 2650,
+          "e": 2790
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 2790,
+          "e": 3080
+        },
+        {
+          "t": "While",
+          "k": "while",
+          "s": 3380,
+          "e": 3580
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3580,
+          "e": 3690
+        },
+        {
+          "t": "engines",
+          "k": "engines",
+          "s": 3690,
+          "e": 4100
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 4100,
+          "e": 4140
+        },
+        {
+          "t": "pushing,",
+          "k": "pushing",
+          "s": 4140,
+          "e": 4610
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4790,
+          "e": 4920
+        },
+        {
+          "t": "hangs",
+          "k": "hangs",
+          "s": 4920,
+          "e": 5180
+        },
+        {
+          "t": "straight",
+          "k": "straight",
+          "s": 5180,
+          "e": 5570
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5570,
+          "e": 5700
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 5700,
+          "e": 6040
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 6040,
+          "e": 6160
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 6160,
+          "e": 6350
+        },
+        {
+          "t": "string.",
+          "k": "string",
+          "s": 6350,
+          "e": 6770
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 7240,
+          "e": 7370
+        },
+        {
+          "t": "when",
+          "k": "when",
+          "s": 7370,
+          "e": 7600
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 7600,
+          "e": 7730
+        },
+        {
+          "t": "reach",
+          "k": "reach",
+          "s": 7730,
+          "e": 8050
+        },
+        {
+          "t": "orbit,",
+          "k": "orbit",
+          "s": 8050,
+          "e": 8680
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8680,
+          "e": 8780
+        },
+        {
+          "t": "string",
+          "k": "string",
+          "s": 8780,
+          "e": 9190
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 9190,
+          "e": 9440
+        },
+        {
+          "t": "loose,",
+          "k": "loose",
+          "s": 9440,
+          "e": 9880
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 10010,
+          "e": 10130
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10130,
+          "e": 10200
+        },
+        {
+          "t": "toy",
+          "k": "toy",
+          "s": 10200,
+          "e": 10580
+        },
+        {
+          "t": "floats",
+          "k": "floats",
+          "s": 10580,
+          "e": 11010
+        },
+        {
+          "t": "away.",
+          "k": "away",
+          "s": 11010,
+          "e": 11410
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "br": true,
+          "s": 11690,
+          "e": 11930
+        },
+        {
+          "t": "everybody",
+          "k": "everybody",
+          "s": 11930,
+          "e": 12410
+        },
+        {
+          "t": "knows,",
+          "k": "knows",
+          "s": 12410,
+          "e": 12990
+        },
+        {
+          "t": "without",
+          "k": "without",
+          "s": 12990,
+          "e": 13310
+        },
+        {
+          "t": "looking",
+          "k": "looking",
+          "s": 13310,
+          "e": 13620
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 13620,
+          "e": 13720
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 13720,
+          "e": 13750
+        },
+        {
+          "t": "single",
+          "k": "single",
+          "s": 13750,
+          "e": 14130
+        },
+        {
+          "t": "dial,",
+          "k": "dial",
+          "s": 14130,
+          "e": 14580
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 14790,
+          "e": 14930
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 14930,
+          "e": 15070
+        },
+        {
+          "t": "have",
+          "k": "have",
+          "s": 15070,
+          "e": 15210
+        },
+        {
+          "t": "arrived.",
+          "k": "arrived",
+          "s": 15210,
+          "e": 15850
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "image": "art/p03.webp",
+      "layout": "left",
+      "audio": "audio/p03.mp3",
+      "text": "Ada had chosen him. Ada was eight, and her mum was in the seat at the end.\n\"A tortoise?\" said Mum. \"On a rocket?\"\n\"It's fine,\" said Ada. \"His name is Hurry.\"\nNow Ada stood on the grass with Grandpa, five kilometres away. It was as near as they were allowed to be.",
+      "words": [
+        {
+          "t": "Ada",
+          "k": "ada",
+          "s": 390,
+          "e": 650
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 650,
+          "e": 1270
+        },
+        {
+          "t": "chosen",
+          "k": "chosen",
+          "s": 1270,
+          "e": 1700
+        },
+        {
+          "t": "him.",
+          "k": "him",
+          "s": 1700,
+          "e": 2020
+        },
+        {
+          "t": "Ada",
+          "k": "ada",
+          "s": 2880,
+          "e": 3100
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 3100,
+          "e": 3190
+        },
+        {
+          "t": "eight,",
+          "k": "eight",
+          "s": 3190,
+          "e": 3720
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3720,
+          "e": 4110
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 4520,
+          "e": 4620
+        },
+        {
+          "t": "mum",
+          "k": "mum",
+          "s": 4620,
+          "e": 4940
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4940,
+          "e": 5100
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 5100,
+          "e": 5190
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5190,
+          "e": 5250
+        },
+        {
+          "t": "seat",
+          "k": "seat",
+          "s": 5250,
+          "e": 5610
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 5610,
+          "e": 5680
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5680,
+          "e": 5800
+        },
+        {
+          "t": "end.",
+          "k": "end",
+          "s": 5800,
+          "e": 6220
+        },
+        {
+          "t": "\"A",
+          "k": "a",
+          "br": true,
+          "s": 7310,
+          "e": 7380
+        },
+        {
+          "t": "tortoise?\"",
+          "k": "tortoise",
+          "s": 7380,
+          "e": 8030
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 8230,
+          "e": 8470
+        },
+        {
+          "t": "Mum.",
+          "k": "mum",
+          "s": 8470,
+          "e": 8760
+        },
+        {
+          "t": "\"On",
+          "k": "on",
+          "s": 9880,
+          "e": 10000
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10000,
+          "e": 10080
+        },
+        {
+          "t": "rocket?\"",
+          "k": "rocket",
+          "s": 10080,
+          "e": 10670
+        },
+        {
+          "t": "\"It's",
+          "k": "it's",
+          "br": true,
+          "s": 11920,
+          "e": 12120
+        },
+        {
+          "t": "fine,\"",
+          "k": "fine",
+          "s": 12120,
+          "e": 12620
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 12940,
+          "e": 13180
+        },
+        {
+          "t": "Ada.",
+          "k": "ada",
+          "s": 13180,
+          "e": 13500
+        },
+        {
+          "t": "\"His",
+          "k": "his",
+          "s": 13500,
+          "e": 13630
+        },
+        {
+          "t": "name",
+          "k": "name",
+          "s": 13630,
+          "e": 13970
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 14830,
+          "e": 14960
+        },
+        {
+          "t": "Hurry.\"",
+          "k": "hurry",
+          "s": 14960,
+          "e": 15140
+        },
+        {
+          "t": "Now",
+          "k": "now",
+          "br": true,
+          "s": 15140,
+          "e": 15530
+        },
+        {
+          "t": "Ada",
+          "k": "ada",
+          "s": 15530,
+          "e": 15800
+        },
+        {
+          "t": "stood",
+          "k": "stood",
+          "s": 17300,
+          "e": 17600
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 17600,
+          "e": 17710
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 17710,
+          "e": 17790
+        },
+        {
+          "t": "grass",
+          "k": "grass",
+          "s": 17790,
+          "e": 18180
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 18180,
+          "e": 18310
+        },
+        {
+          "t": "Grandpa,",
+          "k": "grandpa",
+          "s": 18310,
+          "e": 18880
+        },
+        {
+          "t": "five",
+          "k": "five",
+          "s": 19070,
+          "e": 19450
+        },
+        {
+          "t": "kilometres",
+          "k": "kilometres",
+          "s": 19450,
+          "e": 19940
+        },
+        {
+          "t": "away.",
+          "k": "away",
+          "s": 19940,
+          "e": 20380
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 21200,
+          "e": 21300
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 21300,
+          "e": 21440
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 21440,
+          "e": 21570
+        },
+        {
+          "t": "near",
+          "k": "near",
+          "s": 21570,
+          "e": 21960
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 21960,
+          "e": 22110
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 22110,
+          "e": 22240
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 22240,
+          "e": 22350
+        },
+        {
+          "t": "allowed",
+          "k": "allowed",
+          "s": 22350,
+          "e": 22690
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 22690,
+          "e": 22820
+        },
+        {
+          "t": "be.",
+          "k": "be",
+          "s": 22820,
+          "e": 23120
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "image": "art/p04.webp",
+      "layout": "right",
+      "audio": "audio/p04.mp3",
+      "text": "One minute to go.\nThe rocket was as tall as a block of flats, and nearly all of its weight was fuel. At the very top, in a cabin not much bigger than a van, four people lay on their backs with their visors shut.\nNobody chatted. Each of them had a list, and they went down it in order.",
+      "words": [
+        {
+          "t": "One",
+          "k": "one",
+          "s": 550,
+          "e": 810
+        },
+        {
+          "t": "minute",
+          "k": "minute-time",
+          "s": 810,
+          "e": 1060
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1060,
+          "e": 1150
+        },
+        {
+          "t": "go.",
+          "k": "go",
+          "s": 1150,
+          "e": 1540
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 2160,
+          "e": 2270
+        },
+        {
+          "t": "rocket",
+          "k": "rocket",
+          "s": 2270,
+          "e": 2670
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2670,
+          "e": 2830
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 2830,
+          "e": 2950
+        },
+        {
+          "t": "tall",
+          "k": "tall",
+          "s": 2950,
+          "e": 3240
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 3240,
+          "e": 3360
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3360,
+          "e": 3400
+        },
+        {
+          "t": "block",
+          "k": "block",
+          "s": 3400,
+          "e": 3640
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 3640,
+          "e": 3710
+        },
+        {
+          "t": "flats,",
+          "k": "flats",
+          "s": 3710,
+          "e": 4280
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4530,
+          "e": 4710
+        },
+        {
+          "t": "nearly",
+          "k": "nearly",
+          "s": 4710,
+          "e": 5010
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 5010,
+          "e": 5250
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 5250,
+          "e": 5330
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 5330,
+          "e": 5480
+        },
+        {
+          "t": "weight",
+          "k": "weight",
+          "s": 5480,
+          "e": 5790
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5790,
+          "e": 5970
+        },
+        {
+          "t": "fuel.",
+          "k": "fuel",
+          "s": 5970,
+          "e": 6380
+        },
+        {
+          "t": "At",
+          "k": "at",
+          "s": 7130,
+          "e": 7260
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7260,
+          "e": 7340
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 7340,
+          "e": 7640
+        },
+        {
+          "t": "top,",
+          "k": "top",
+          "s": 7640,
+          "e": 8050
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8240,
+          "e": 8350
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 8350,
+          "e": 8390
+        },
+        {
+          "t": "cabin",
+          "k": "cabin",
+          "s": 8390,
+          "e": 8780
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 8780,
+          "e": 8960
+        },
+        {
+          "t": "much",
+          "k": "much",
+          "s": 8960,
+          "e": 9200
+        },
+        {
+          "t": "bigger",
+          "k": "bigger",
+          "s": 9200,
+          "e": 9390
+        },
+        {
+          "t": "than",
+          "k": "than",
+          "s": 9390,
+          "e": 9530
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9530,
+          "e": 9580
+        },
+        {
+          "t": "van,",
+          "k": "van",
+          "s": 9580,
+          "e": 10000
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 10200,
+          "e": 10460
+        },
+        {
+          "t": "people",
+          "k": "people",
+          "s": 10460,
+          "e": 10850
+        },
+        {
+          "t": "lay",
+          "k": "lay",
+          "s": 10850,
+          "e": 11050
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 11050,
+          "e": 11160
+        },
+        {
+          "t": "their",
+          "k": "their",
+          "s": 11160,
+          "e": 11290
+        },
+        {
+          "t": "backs",
+          "k": "backs",
+          "s": 11290,
+          "e": 11730
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 11730,
+          "e": 11850
+        },
+        {
+          "t": "their",
+          "k": "their",
+          "s": 11850,
+          "e": 11980
+        },
+        {
+          "t": "visors",
+          "k": "visors",
+          "s": 11980,
+          "e": 12460
+        },
+        {
+          "t": "shut.",
+          "k": "shut",
+          "s": 12460,
+          "e": 12910
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "br": true,
+          "s": 13600,
+          "e": 14020
+        },
+        {
+          "t": "chatted.",
+          "k": "chatted",
+          "s": 14020,
+          "e": 14550
+        },
+        {
+          "t": "Each",
+          "k": "each",
+          "s": 15200,
+          "e": 15430
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 15430,
+          "e": 15520
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 15520,
+          "e": 15700
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 15700,
+          "e": 15880
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 15880,
+          "e": 15950
+        },
+        {
+          "t": "list,",
+          "k": "list",
+          "s": 15950,
+          "e": 16430
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 16790,
+          "e": 16930
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 16930,
+          "e": 17030
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 17030,
+          "e": 17260
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 17260,
+          "e": 17540
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 17540,
+          "e": 17700
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 17700,
+          "e": 17810
+        },
+        {
+          "t": "order.",
+          "k": "order",
+          "s": 17810,
+          "e": 18160
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "image": "art/p05.webp",
+      "layout": "left",
+      "audio": "audio/p05.mp3",
+      "text": "Three seconds to go.\nNine engines woke up, all at once. The rocket roared, and shook, and didn't move. It was being held down, while a computer checked every engine.\nTwo. One.\nThen it was let go.",
+      "words": [
+        {
+          "t": "Three",
+          "k": "three",
+          "s": 350,
+          "e": 670
+        },
+        {
+          "t": "seconds",
+          "k": "seconds",
+          "s": 670,
+          "e": 1100
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 1100,
+          "e": 1190
+        },
+        {
+          "t": "go.",
+          "k": "go",
+          "s": 1190,
+          "e": 1580
+        },
+        {
+          "t": "Nine",
+          "k": "nine",
+          "br": true,
+          "s": 2200,
+          "e": 2460
+        },
+        {
+          "t": "engines",
+          "k": "engines",
+          "s": 2460,
+          "e": 2900
+        },
+        {
+          "t": "woke",
+          "k": "woke",
+          "s": 2900,
+          "e": 3130
+        },
+        {
+          "t": "up,",
+          "k": "up",
+          "s": 3130,
+          "e": 3450
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 3680,
+          "e": 3880
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 3880,
+          "e": 3960
+        },
+        {
+          "t": "once.",
+          "k": "once",
+          "s": 3960,
+          "e": 4530
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 4980,
+          "e": 5110
+        },
+        {
+          "t": "rocket",
+          "k": "rocket",
+          "s": 5110,
+          "e": 5430
+        },
+        {
+          "t": "roared,",
+          "k": "roared",
+          "s": 5430,
+          "e": 5980
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 6230,
+          "e": 6390
+        },
+        {
+          "t": "shook,",
+          "k": "shook",
+          "s": 6390,
+          "e": 6780
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 6780,
+          "e": 7150
+        },
+        {
+          "t": "didn't",
+          "k": "didn't",
+          "s": 7150,
+          "e": 7400
+        },
+        {
+          "t": "move.",
+          "k": "move",
+          "s": 7400,
+          "e": 7880
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 8250,
+          "e": 8400
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8400,
+          "e": 8560
+        },
+        {
+          "t": "being",
+          "k": "being",
+          "s": 8560,
+          "e": 8770
+        },
+        {
+          "t": "held",
+          "k": "held",
+          "s": 8770,
+          "e": 9080
+        },
+        {
+          "t": "down,",
+          "k": "down",
+          "s": 9080,
+          "e": 9470
+        },
+        {
+          "t": "while",
+          "k": "while",
+          "s": 9760,
+          "e": 9920
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9920,
+          "e": 9960
+        },
+        {
+          "t": "computer",
+          "k": "computer",
+          "s": 9960,
+          "e": 10410
+        },
+        {
+          "t": "checked",
+          "k": "checked",
+          "s": 10410,
+          "e": 10730
+        },
+        {
+          "t": "every",
+          "k": "every",
+          "s": 10730,
+          "e": 11060
+        },
+        {
+          "t": "engine.",
+          "k": "engine",
+          "s": 11060,
+          "e": 11540
+        },
+        {
+          "t": "Two.",
+          "k": "two",
+          "br": true,
+          "s": 12230,
+          "e": 12640
+        },
+        {
+          "t": "One.",
+          "k": "one",
+          "s": 13570,
+          "e": 13970
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "br": true,
+          "s": 14350,
+          "e": 14760
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 14980,
+          "e": 15090
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 15090,
+          "e": 15240
+        },
+        {
+          "t": "let",
+          "k": "let",
+          "s": 15240,
+          "e": 15410
+        },
+        {
+          "t": "go.",
+          "k": "go",
+          "s": 15410,
+          "e": 15840
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "image": "art/p06.webp",
+      "layout": "classic",
+      "audio": "audio/p06.mp3",
+      "text": "From the grass, the strangest thing was the quiet.\nAda saw a light, almost too bright to look at. She saw the rocket climb up on top of it. But there was no sound at all. Light is quick. Sound is slow, and it had five kilometres to come.\nAda counted. She got to fourteen.",
+      "words": [
+        {
+          "t": "From",
+          "k": "from",
+          "s": 0,
+          "e": 200
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 200,
+          "e": 280
+        },
+        {
+          "t": "grass,",
+          "k": "grass",
+          "s": 280,
+          "e": 820
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1010,
+          "e": 1090
+        },
+        {
+          "t": "strangest",
+          "k": "strangest",
+          "s": 1090,
+          "e": 1720
+        },
+        {
+          "t": "thing",
+          "k": "thing",
+          "s": 1720,
+          "e": 1900
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 1900,
+          "e": 2050
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2050,
+          "e": 2140
+        },
+        {
+          "t": "quiet.",
+          "k": "quiet",
+          "s": 2140,
+          "e": 2700
+        },
+        {
+          "t": "Ada",
+          "k": "ada",
+          "br": true,
+          "s": 3640,
+          "e": 3940
+        },
+        {
+          "t": "saw",
+          "k": "saw",
+          "s": 3940,
+          "e": 4180
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 4180,
+          "e": 4250
+        },
+        {
+          "t": "light,",
+          "k": "light",
+          "s": 4250,
+          "e": 4880
+        },
+        {
+          "t": "almost",
+          "k": "almost",
+          "s": 4880,
+          "e": 5390
+        },
+        {
+          "t": "too",
+          "k": "too",
+          "s": 5390,
+          "e": 5660
+        },
+        {
+          "t": "bright",
+          "k": "bright",
+          "s": 5660,
+          "e": 5930
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 5930,
+          "e": 6050
+        },
+        {
+          "t": "look",
+          "k": "look",
+          "s": 6050,
+          "e": 6250
+        },
+        {
+          "t": "at.",
+          "k": "at",
+          "s": 6250,
+          "e": 6550
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 6930,
+          "e": 7130
+        },
+        {
+          "t": "saw",
+          "k": "saw",
+          "s": 7130,
+          "e": 7350
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7350,
+          "e": 7470
+        },
+        {
+          "t": "rocket",
+          "k": "rocket",
+          "s": 7470,
+          "e": 7810
+        },
+        {
+          "t": "climb",
+          "k": "climb",
+          "s": 7810,
+          "e": 8110
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 8110,
+          "e": 8260
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 8260,
+          "e": 8390
+        },
+        {
+          "t": "top",
+          "k": "top",
+          "s": 8390,
+          "e": 8580
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 8580,
+          "e": 8670
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 8670,
+          "e": 8900
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 9340,
+          "e": 9500
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 9500,
+          "e": 9630
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 9630,
+          "e": 9790
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 9790,
+          "e": 10000
+        },
+        {
+          "t": "sound",
+          "k": "sound",
+          "s": 10000,
+          "e": 10390
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 10390,
+          "e": 10570
+        },
+        {
+          "t": "all.",
+          "k": "all",
+          "s": 10570,
+          "e": 10910
+        },
+        {
+          "t": "Light",
+          "k": "light",
+          "s": 11150,
+          "e": 11430
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11430,
+          "e": 11560
+        },
+        {
+          "t": "quick.",
+          "k": "quick",
+          "s": 11560,
+          "e": 11910
+        },
+        {
+          "t": "Sound",
+          "k": "sound",
+          "s": 12320,
+          "e": 12710
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 12710,
+          "e": 12810
+        },
+        {
+          "t": "slow,",
+          "k": "slow",
+          "s": 12810,
+          "e": 13280
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 13510,
+          "e": 13660
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 13660,
+          "e": 13770
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 13770,
+          "e": 13910
+        },
+        {
+          "t": "five",
+          "k": "five",
+          "s": 13910,
+          "e": 14280
+        },
+        {
+          "t": "kilometres",
+          "k": "kilometres",
+          "s": 14280,
+          "e": 14820
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 14820,
+          "e": 14920
+        },
+        {
+          "t": "come.",
+          "k": "come",
+          "s": 14920,
+          "e": 15290
+        },
+        {
+          "t": "Ada",
+          "k": "ada",
+          "br": true,
+          "s": 16160,
+          "e": 16440
+        },
+        {
+          "t": "counted.",
+          "k": "counted",
+          "s": 16440,
+          "e": 16940
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 17360,
+          "e": 17510
+        },
+        {
+          "t": "got",
+          "k": "got",
+          "s": 17510,
+          "e": 17690
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 17690,
+          "e": 17790
+        },
+        {
+          "t": "fourteen.",
+          "k": "fourteen",
+          "s": 17790,
+          "e": 18510
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "image": "art/p07.webp",
+      "layout": "left",
+      "audio": "audio/p07.mp3",
+      "text": "And then it came. It came over the water and through the grass, and up through the bottoms of her shoes. It crackled like a giant ripping paper. It shook the tea in Grandpa's cup.\n\"Go on, Hurry!\" shouted Ada, and she couldn't even hear herself.",
+      "words": [
+        {
+          "t": "And",
+          "k": "and",
+          "s": 160,
+          "e": 330
+        },
+        {
+          "t": "then",
+          "k": "then",
+          "s": 330,
+          "e": 490
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 490,
+          "e": 620
+        },
+        {
+          "t": "came.",
+          "k": "came",
+          "s": 620,
+          "e": 1080
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 1470,
+          "e": 1600
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 1600,
+          "e": 1850
+        },
+        {
+          "t": "over",
+          "k": "over",
+          "s": 1850,
+          "e": 2080
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2080,
+          "e": 2180
+        },
+        {
+          "t": "water",
+          "k": "water",
+          "s": 2180,
+          "e": 2620
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 2620,
+          "e": 2740
+        },
+        {
+          "t": "through",
+          "k": "through",
+          "s": 2740,
+          "e": 2970
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2970,
+          "e": 3060
+        },
+        {
+          "t": "grass,",
+          "k": "grass",
+          "s": 3060,
+          "e": 3520
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3520,
+          "e": 3850
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 3850,
+          "e": 3980
+        },
+        {
+          "t": "through",
+          "k": "through",
+          "s": 3980,
+          "e": 4160
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4160,
+          "e": 4250
+        },
+        {
+          "t": "bottoms",
+          "k": "bottoms",
+          "s": 4250,
+          "e": 4630
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 4630,
+          "e": 4720
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 4720,
+          "e": 4840
+        },
+        {
+          "t": "shoes.",
+          "k": "shoes",
+          "s": 4840,
+          "e": 5480
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 5750,
+          "e": 5910
+        },
+        {
+          "t": "crackled",
+          "k": "crackled",
+          "s": 5910,
+          "e": 6400
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 6400,
+          "e": 6590
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6590,
+          "e": 6640
+        },
+        {
+          "t": "giant",
+          "k": "giant",
+          "s": 6640,
+          "e": 7050
+        },
+        {
+          "t": "ripping",
+          "k": "ripping",
+          "s": 7050,
+          "e": 7370
+        },
+        {
+          "t": "paper.",
+          "k": "paper",
+          "s": 7370,
+          "e": 7790
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 8320,
+          "e": 8430
+        },
+        {
+          "t": "shook",
+          "k": "shook",
+          "s": 8430,
+          "e": 8690
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 8690,
+          "e": 8790
+        },
+        {
+          "t": "tea",
+          "k": "tea",
+          "s": 8790,
+          "e": 9100
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 9100,
+          "e": 9220
+        },
+        {
+          "t": "Grandpa's",
+          "k": "grandpa's",
+          "s": 9220,
+          "e": 9730
+        },
+        {
+          "t": "cup.",
+          "k": "cup",
+          "s": 9730,
+          "e": 10070
+        },
+        {
+          "t": "\"Go",
+          "k": "go",
+          "br": true,
+          "s": 10380,
+          "e": 10590
+        },
+        {
+          "t": "on,",
+          "k": "on",
+          "s": 10590,
+          "e": 10770
+        },
+        {
+          "t": "Hurry!\"",
+          "k": "hurry",
+          "s": 10770,
+          "e": 11220
+        },
+        {
+          "t": "shouted",
+          "k": "shouted",
+          "s": 11640,
+          "e": 12020
+        },
+        {
+          "t": "Ada,",
+          "k": "ada",
+          "s": 12020,
+          "e": 12570
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12890,
+          "e": 13000
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 13000,
+          "e": 13110
+        },
+        {
+          "t": "couldn't",
+          "k": "couldn't",
+          "s": 13110,
+          "e": 13410
+        },
+        {
+          "t": "even",
+          "k": "even",
+          "s": 13410,
+          "e": 13620
+        },
+        {
+          "t": "hear",
+          "k": "hear",
+          "s": 13620,
+          "e": 13840
+        },
+        {
+          "t": "herself.",
+          "k": "herself",
+          "s": 13840,
+          "e": 14560
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "image": "art/p08.webp",
+      "layout": "right",
+      "audio": "audio/p08.mp3",
+      "text": "One minute.\nInside, it was like driving fast down a stony road with somebody sitting on your chest. They were already going faster than sound. The air in front couldn't get out of the way in time.\nThis is the hardest part for a rocket. The engines turn down a little, and wait for the air to get thin.",
+      "words": [
+        {
+          "t": "One",
+          "k": "one",
+          "s": 0,
+          "e": 250
+        },
+        {
+          "t": "minute.",
+          "k": "minute-time",
+          "s": 250,
+          "e": 670
+        },
+        {
+          "t": "Inside,",
+          "k": "inside",
+          "br": true,
+          "s": 1440,
+          "e": 2020
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 2020,
+          "e": 2090
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2090,
+          "e": 2230
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 2230,
+          "e": 2410
+        },
+        {
+          "t": "driving",
+          "k": "driving",
+          "s": 2410,
+          "e": 2780
+        },
+        {
+          "t": "fast",
+          "k": "fast",
+          "s": 2780,
+          "e": 3190
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 3190,
+          "e": 3390
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3390,
+          "e": 3420
+        },
+        {
+          "t": "stony",
+          "k": "stony",
+          "s": 3420,
+          "e": 3830
+        },
+        {
+          "t": "road",
+          "k": "road",
+          "s": 3830,
+          "e": 4180
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 4180,
+          "e": 4320
+        },
+        {
+          "t": "somebody",
+          "k": "somebody",
+          "s": 4320,
+          "e": 4680
+        },
+        {
+          "t": "sitting",
+          "k": "sitting",
+          "s": 4680,
+          "e": 5010
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 5010,
+          "e": 5100
+        },
+        {
+          "t": "your",
+          "k": "your",
+          "s": 5100,
+          "e": 5230
+        },
+        {
+          "t": "chest.",
+          "k": "chest",
+          "s": 5230,
+          "e": 5760
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 5760,
+          "e": 5970
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 5970,
+          "e": 6080
+        },
+        {
+          "t": "already",
+          "k": "already",
+          "s": 6080,
+          "e": 6450
+        },
+        {
+          "t": "going",
+          "k": "going",
+          "s": 6450,
+          "e": 6690
+        },
+        {
+          "t": "faster",
+          "k": "faster",
+          "s": 6690,
+          "e": 7060
+        },
+        {
+          "t": "than",
+          "k": "than",
+          "s": 7060,
+          "e": 7230
+        },
+        {
+          "t": "sound.",
+          "k": "sound",
+          "s": 7230,
+          "e": 7710
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 7890,
+          "e": 8050
+        },
+        {
+          "t": "air",
+          "k": "air",
+          "s": 8050,
+          "e": 8350
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 8350,
+          "e": 8450
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 8450,
+          "e": 8820
+        },
+        {
+          "t": "couldn't",
+          "k": "couldn't",
+          "s": 8820,
+          "e": 9130
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 9130,
+          "e": 9270
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 9270,
+          "e": 9460
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 9460,
+          "e": 9530
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9530,
+          "e": 9610
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 9610,
+          "e": 9820
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 9820,
+          "e": 9970
+        },
+        {
+          "t": "time.",
+          "k": "time",
+          "s": 9970,
+          "e": 10400
+        },
+        {
+          "t": "This",
+          "k": "this",
+          "br": true,
+          "s": 11010,
+          "e": 11200
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 11200,
+          "e": 11340
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11340,
+          "e": 11420
+        },
+        {
+          "t": "hardest",
+          "k": "hardest",
+          "s": 11420,
+          "e": 11870
+        },
+        {
+          "t": "part",
+          "k": "part",
+          "s": 11870,
+          "e": 12120
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 12120,
+          "e": 12310
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 12310,
+          "e": 12340
+        },
+        {
+          "t": "rocket.",
+          "k": "rocket",
+          "s": 12340,
+          "e": 12850
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 13640,
+          "e": 13780
+        },
+        {
+          "t": "engines",
+          "k": "engines",
+          "s": 13780,
+          "e": 14200
+        },
+        {
+          "t": "turn",
+          "k": "turn",
+          "s": 14200,
+          "e": 14450
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 14450,
+          "e": 14700
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 14700,
+          "e": 14760
+        },
+        {
+          "t": "little,",
+          "k": "little",
+          "s": 14760,
+          "e": 15110
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 15380,
+          "e": 15540
+        },
+        {
+          "t": "wait",
+          "k": "wait",
+          "s": 15540,
+          "e": 15730
+        },
+        {
+          "t": "for",
+          "k": "for",
+          "s": 15730,
+          "e": 15840
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 15840,
+          "e": 15990
+        },
+        {
+          "t": "air",
+          "k": "air",
+          "s": 15990,
+          "e": 16230
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 16230,
+          "e": 16330
+        },
+        {
+          "t": "get",
+          "k": "get",
+          "s": 16330,
+          "e": 16520
+        },
+        {
+          "t": "thin.",
+          "k": "thin",
+          "s": 16520,
+          "e": 16960
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "image": "art/p09.webp",
+      "layout": "inset",
+      "audio": "audio/p09.mp3",
+      "text": "Two minutes.\nThe window went from blue to dark blue, and from dark blue to black. It was still the middle of the morning. But the sky is only blue where there is air to make it blue.\nMum weighed three times as much as usual. Hurry was only one little tortoise, and he was as heavy as three.",
+      "words": [
+        {
+          "t": "Two",
+          "k": "two",
+          "s": 0,
+          "e": 230
+        },
+        {
+          "t": "minutes.",
+          "k": "minutes",
+          "s": 230,
+          "e": 720
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 1160,
+          "e": 1250
+        },
+        {
+          "t": "window",
+          "k": "window",
+          "s": 1250,
+          "e": 1620
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 1620,
+          "e": 1860
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 1860,
+          "e": 2070
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 2070,
+          "e": 2430
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2430,
+          "e": 2590
+        },
+        {
+          "t": "dark",
+          "k": "dark",
+          "s": 2590,
+          "e": 2960
+        },
+        {
+          "t": "blue,",
+          "k": "blue",
+          "s": 2960,
+          "e": 3290
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 3550,
+          "e": 3690
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 3690,
+          "e": 3870
+        },
+        {
+          "t": "dark",
+          "k": "dark",
+          "s": 3870,
+          "e": 4240
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 4240,
+          "e": 4500
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 4500,
+          "e": 4640
+        },
+        {
+          "t": "black.",
+          "k": "black",
+          "s": 4640,
+          "e": 5060
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 5340,
+          "e": 5490
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5490,
+          "e": 5600
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 5600,
+          "e": 5870
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 5870,
+          "e": 5950
+        },
+        {
+          "t": "middle",
+          "k": "middle",
+          "s": 5950,
+          "e": 6190
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 6190,
+          "e": 6270
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 6270,
+          "e": 6360
+        },
+        {
+          "t": "morning.",
+          "k": "morning",
+          "s": 6360,
+          "e": 6830
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 7020,
+          "e": 7130
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7130,
+          "e": 7210
+        },
+        {
+          "t": "sky",
+          "k": "sky",
+          "s": 7210,
+          "e": 7570
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 7570,
+          "e": 7740
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 7740,
+          "e": 7990
+        },
+        {
+          "t": "blue",
+          "k": "blue",
+          "s": 7990,
+          "e": 8350
+        },
+        {
+          "t": "where",
+          "k": "where",
+          "s": 8350,
+          "e": 8480
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 8480,
+          "e": 8630
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 8630,
+          "e": 8750
+        },
+        {
+          "t": "air",
+          "k": "air",
+          "s": 8750,
+          "e": 9000
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 9000,
+          "e": 9140
+        },
+        {
+          "t": "make",
+          "k": "make",
+          "s": 9140,
+          "e": 9400
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 9400,
+          "e": 9500
+        },
+        {
+          "t": "blue.",
+          "k": "blue",
+          "s": 9500,
+          "e": 9830
+        },
+        {
+          "t": "Mum",
+          "k": "mum",
+          "br": true,
+          "s": 10240,
+          "e": 10560
+        },
+        {
+          "t": "weighed",
+          "k": "weighed",
+          "s": 10560,
+          "e": 10780
+        },
+        {
+          "t": "three",
+          "k": "three",
+          "s": 10780,
+          "e": 11090
+        },
+        {
+          "t": "times",
+          "k": "times",
+          "s": 11090,
+          "e": 11500
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 11500,
+          "e": 11610
+        },
+        {
+          "t": "much",
+          "k": "much",
+          "s": 11610,
+          "e": 11860
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 11860,
+          "e": 11980
+        },
+        {
+          "t": "usual.",
+          "k": "usual",
+          "s": 11980,
+          "e": 12520
+        },
+        {
+          "t": "Hurry",
+          "k": "hurry",
+          "s": 12840,
+          "e": 13120
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 13120,
+          "e": 13310
+        },
+        {
+          "t": "only",
+          "k": "only",
+          "s": 13310,
+          "e": 13540
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 13540,
+          "e": 13860
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 13860,
+          "e": 14150
+        },
+        {
+          "t": "tortoise,",
+          "k": "tortoise",
+          "s": 14150,
+          "e": 14780
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 14990,
+          "e": 15140
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 15140,
+          "e": 15280
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 15280,
+          "e": 15480
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 15480,
+          "e": 15600
+        },
+        {
+          "t": "heavy",
+          "k": "heavy",
+          "s": 15600,
+          "e": 15890
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 15890,
+          "e": 16040
+        },
+        {
+          "t": "three.",
+          "k": "three",
+          "s": 16040,
+          "e": 16450
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "image": "art/p10.webp",
+      "layout": "left",
+      "audio": "audio/p10.mp3",
+      "text": "Two and a half minutes.\nThe engines stopped. Everybody was thrown forward in their straps. For half a second, nothing was pushing them at all, and Hurry bobbed up on his string.\n\"Is that it?\" said Mum.\n\"Not yet,\" said the commander.",
+      "words": [
+        {
+          "t": "Two",
+          "k": "two",
+          "s": 0,
+          "e": 300
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 300,
+          "e": 430
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 430,
+          "e": 490
+        },
+        {
+          "t": "half",
+          "k": "half",
+          "s": 490,
+          "e": 910
+        },
+        {
+          "t": "minutes.",
+          "k": "minutes",
+          "s": 910,
+          "e": 1490
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 2190,
+          "e": 2290
+        },
+        {
+          "t": "engines",
+          "k": "engines",
+          "s": 2290,
+          "e": 2700
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 2700,
+          "e": 3250
+        },
+        {
+          "t": "Everybody",
+          "k": "everybody",
+          "s": 3500,
+          "e": 4050
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4050,
+          "e": 4280
+        },
+        {
+          "t": "thrown",
+          "k": "thrown",
+          "s": 4280,
+          "e": 4620
+        },
+        {
+          "t": "forward",
+          "k": "forward",
+          "s": 4620,
+          "e": 5050
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 5050,
+          "e": 5170
+        },
+        {
+          "t": "their",
+          "k": "their",
+          "s": 5170,
+          "e": 5310
+        },
+        {
+          "t": "straps.",
+          "k": "straps",
+          "s": 5310,
+          "e": 5940
+        },
+        {
+          "t": "For",
+          "k": "for",
+          "s": 6430,
+          "e": 6570
+        },
+        {
+          "t": "half",
+          "k": "half",
+          "s": 6570,
+          "e": 6860
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6860,
+          "e": 6900
+        },
+        {
+          "t": "second,",
+          "k": "second",
+          "s": 6900,
+          "e": 7430
+        },
+        {
+          "t": "nothing",
+          "k": "nothing",
+          "s": 7640,
+          "e": 8070
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 8070,
+          "e": 8230
+        },
+        {
+          "t": "pushing",
+          "k": "pushing",
+          "s": 8230,
+          "e": 8590
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 8590,
+          "e": 8720
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 8720,
+          "e": 8870
+        },
+        {
+          "t": "all,",
+          "k": "all",
+          "s": 8870,
+          "e": 9200
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9350,
+          "e": 9500
+        },
+        {
+          "t": "Hurry",
+          "k": "hurry",
+          "s": 9500,
+          "e": 9880
+        },
+        {
+          "t": "bobbed",
+          "k": "bobbed",
+          "s": 9880,
+          "e": 10260
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 10260,
+          "e": 10430
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 10430,
+          "e": 10540
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 10540,
+          "e": 10660
+        },
+        {
+          "t": "string.",
+          "k": "string",
+          "s": 10660,
+          "e": 11180
+        },
+        {
+          "t": "\"Is",
+          "k": "is",
+          "br": true,
+          "s": 11900,
+          "e": 12070
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 12070,
+          "e": 12330
+        },
+        {
+          "t": "it?\"",
+          "k": "it",
+          "s": 12330,
+          "e": 12720
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 12720,
+          "e": 12980
+        },
+        {
+          "t": "Mum.",
+          "k": "mum",
+          "s": 12980,
+          "e": 13340
+        },
+        {
+          "t": "\"Not",
+          "k": "not",
+          "br": true,
+          "s": 14210,
+          "e": 14470
+        },
+        {
+          "t": "yet,\"",
+          "k": "yet",
+          "s": 14470,
+          "e": 14980
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 14980,
+          "e": 15210
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 15210,
+          "e": 15290
+        },
+        {
+          "t": "commander.",
+          "k": "commander",
+          "s": 15290,
+          "e": 15840
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "image": "art/p11.webp",
+      "layout": "right",
+      "audio": "audio/p11.mp3",
+      "text": "The bottom part of the rocket had done its work, so they left it behind. It let go and dropped away, back towards the sea.\nThen one new engine lit up behind them, with a kick. Hurry's string went tight again.",
+      "words": [
+        {
+          "t": "The",
+          "k": "the",
+          "s": 640,
+          "e": 740
+        },
+        {
+          "t": "bottom",
+          "k": "bottom",
+          "s": 740,
+          "e": 1070
+        },
+        {
+          "t": "part",
+          "k": "part",
+          "s": 1070,
+          "e": 1320
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 1320,
+          "e": 1390
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1390,
+          "e": 1490
+        },
+        {
+          "t": "rocket",
+          "k": "rocket",
+          "s": 1490,
+          "e": 1900
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 1900,
+          "e": 2020
+        },
+        {
+          "t": "done",
+          "k": "done",
+          "s": 2020,
+          "e": 2240
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 2240,
+          "e": 2400
+        },
+        {
+          "t": "work,",
+          "k": "work",
+          "s": 2400,
+          "e": 2990
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 2990,
+          "e": 3150
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 3150,
+          "e": 3270
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 3270,
+          "e": 3530
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 3530,
+          "e": 3600
+        },
+        {
+          "t": "behind.",
+          "k": "behind",
+          "s": 3600,
+          "e": 4120
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 4680,
+          "e": 4790
+        },
+        {
+          "t": "let",
+          "k": "let",
+          "s": 4790,
+          "e": 4970
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 4970,
+          "e": 5350
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5480,
+          "e": 5640
+        },
+        {
+          "t": "dropped",
+          "k": "dropped",
+          "s": 5640,
+          "e": 5930
+        },
+        {
+          "t": "away,",
+          "k": "away",
+          "s": 5930,
+          "e": 6350
+        },
+        {
+          "t": "back",
+          "k": "back",
+          "s": 6650,
+          "e": 6840
+        },
+        {
+          "t": "towards",
+          "k": "towards",
+          "s": 6840,
+          "e": 7270
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7270,
+          "e": 7330
+        },
+        {
+          "t": "sea.",
+          "k": "sea",
+          "s": 7330,
+          "e": 7760
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "br": true,
+          "s": 8210,
+          "e": 8410
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 8410,
+          "e": 8630
+        },
+        {
+          "t": "new",
+          "k": "new",
+          "s": 8630,
+          "e": 8840
+        },
+        {
+          "t": "engine",
+          "k": "engine",
+          "s": 8840,
+          "e": 9240
+        },
+        {
+          "t": "lit",
+          "k": "lit",
+          "s": 9240,
+          "e": 9410
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 9410,
+          "e": 9530
+        },
+        {
+          "t": "behind",
+          "k": "behind",
+          "s": 9530,
+          "e": 9900
+        },
+        {
+          "t": "them,",
+          "k": "them",
+          "s": 9900,
+          "e": 10080
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 10240,
+          "e": 10360
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 10360,
+          "e": 10400
+        },
+        {
+          "t": "kick.",
+          "k": "kick",
+          "s": 10400,
+          "e": 10810
+        },
+        {
+          "t": "Hurry's",
+          "k": "hurry's",
+          "s": 11230,
+          "e": 11590
+        },
+        {
+          "t": "string",
+          "k": "string",
+          "s": 11590,
+          "e": 11910
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 11910,
+          "e": 12100
+        },
+        {
+          "t": "tight",
+          "k": "tight",
+          "s": 12100,
+          "e": 12410
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 12410,
+          "e": 12770
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "image": "art/p12.webp",
+      "layout": "left",
+      "audio": "audio/p12.mp3",
+      "text": "Three minutes.\nThey were a hundred kilometres up. There is no line there, and no gate. But most people agree that this is where space begins.\nSo why wasn't Hurry floating?\nBecause the engine was still pushing. It had to. Getting up to space is the easy part. The hard part is staying there.",
+      "words": [
+        {
+          "t": "Three",
+          "k": "three",
+          "s": 550,
+          "e": 820
+        },
+        {
+          "t": "minutes.",
+          "k": "minutes",
+          "s": 820,
+          "e": 1370
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "br": true,
+          "s": 2020,
+          "e": 2160
+        },
+        {
+          "t": "were",
+          "k": "were",
+          "s": 2160,
+          "e": 2310
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 2310,
+          "e": 2360
+        },
+        {
+          "t": "hundred",
+          "k": "hundred",
+          "s": 2360,
+          "e": 2780
+        },
+        {
+          "t": "kilometres",
+          "k": "kilometres",
+          "s": 2780,
+          "e": 3320
+        },
+        {
+          "t": "up.",
+          "k": "up",
+          "s": 3320,
+          "e": 3630
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 4270,
+          "e": 4440
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 4440,
+          "e": 4560
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 4560,
+          "e": 4790
+        },
+        {
+          "t": "line",
+          "k": "line",
+          "s": 4790,
+          "e": 5120
+        },
+        {
+          "t": "there,",
+          "k": "there",
+          "s": 5120,
+          "e": 5370
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5370,
+          "e": 5890
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 5890,
+          "e": 6110
+        },
+        {
+          "t": "gate.",
+          "k": "gate",
+          "s": 6110,
+          "e": 6590
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 7120,
+          "e": 7250
+        },
+        {
+          "t": "most",
+          "k": "most",
+          "s": 7250,
+          "e": 7490
+        },
+        {
+          "t": "people",
+          "k": "people",
+          "s": 7490,
+          "e": 7780
+        },
+        {
+          "t": "agree",
+          "k": "agree",
+          "s": 7780,
+          "e": 8210
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 8210,
+          "e": 8360
+        },
+        {
+          "t": "this",
+          "k": "this",
+          "s": 8360,
+          "e": 8550
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 8550,
+          "e": 8680
+        },
+        {
+          "t": "where",
+          "k": "where",
+          "s": 8680,
+          "e": 8820
+        },
+        {
+          "t": "space",
+          "k": "space",
+          "s": 8820,
+          "e": 9180
+        },
+        {
+          "t": "begins.",
+          "k": "begins",
+          "s": 9180,
+          "e": 9800
+        },
+        {
+          "t": "So",
+          "k": "so",
+          "br": true,
+          "s": 10220,
+          "e": 10410
+        },
+        {
+          "t": "why",
+          "k": "why",
+          "s": 10410,
+          "e": 10690
+        },
+        {
+          "t": "wasn't",
+          "k": "wasn't",
+          "s": 10690,
+          "e": 11060
+        },
+        {
+          "t": "Hurry",
+          "k": "hurry",
+          "s": 11060,
+          "e": 11330
+        },
+        {
+          "t": "floating?",
+          "k": "floating",
+          "s": 11330,
+          "e": 11930
+        },
+        {
+          "t": "Because",
+          "k": "because",
+          "br": true,
+          "s": 12760,
+          "e": 13050
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 13050,
+          "e": 13180
+        },
+        {
+          "t": "engine",
+          "k": "engine",
+          "s": 13180,
+          "e": 13570
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 13570,
+          "e": 13700
+        },
+        {
+          "t": "still",
+          "k": "still",
+          "s": 13700,
+          "e": 13980
+        },
+        {
+          "t": "pushing.",
+          "k": "pushing",
+          "s": 13980,
+          "e": 14490
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 14730,
+          "e": 14870
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 14870,
+          "e": 15110
+        },
+        {
+          "t": "to.",
+          "k": "to",
+          "s": 15110,
+          "e": 15430
+        },
+        {
+          "t": "Getting",
+          "k": "getting",
+          "s": 16020,
+          "e": 16330
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 16330,
+          "e": 16470
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 16470,
+          "e": 16580
+        },
+        {
+          "t": "space",
+          "k": "space",
+          "s": 16580,
+          "e": 16990
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 16990,
+          "e": 17100
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 17100,
+          "e": 17220
+        },
+        {
+          "t": "easy",
+          "k": "easy",
+          "s": 17220,
+          "e": 17480
+        },
+        {
+          "t": "part.",
+          "k": "part",
+          "s": 17480,
+          "e": 17950
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "s": 18290,
+          "e": 18410
+        },
+        {
+          "t": "hard",
+          "k": "hard",
+          "s": 18410,
+          "e": 18710
+        },
+        {
+          "t": "part",
+          "k": "part",
+          "s": 18710,
+          "e": 19060
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 19060,
+          "e": 19140
+        },
+        {
+          "t": "staying",
+          "k": "staying",
+          "s": 19140,
+          "e": 19540
+        },
+        {
+          "t": "there.",
+          "k": "there",
+          "s": 19540,
+          "e": 19790
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "image": "art/p13.webp",
+      "layout": "inset-right",
+      "audio": "audio/p13.mp3",
+      "text": "Throw a ball, and it curves down to the ground. Throw it harder, and it lands further away.\nNow think of a ball going so fast that, while it falls, the round Earth curves away underneath it. It falls, and it falls, and it never lands. It goes all the way round.\nThat is an orbit. It is falling, and missing.",
+      "words": [
+        {
+          "t": "Throw",
+          "k": "throw",
+          "s": 530,
+          "e": 790
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 790,
+          "e": 840
+        },
+        {
+          "t": "ball,",
+          "k": "ball",
+          "s": 840,
+          "e": 1270
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 1480,
+          "e": 1610
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 1610,
+          "e": 1690
+        },
+        {
+          "t": "curves",
+          "k": "curves",
+          "s": 1690,
+          "e": 2050
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 2050,
+          "e": 2270
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 2270,
+          "e": 2360
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2360,
+          "e": 2450
+        },
+        {
+          "t": "ground.",
+          "k": "ground",
+          "s": 2450,
+          "e": 2950
+        },
+        {
+          "t": "Throw",
+          "k": "throw",
+          "s": 3360,
+          "e": 3590
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 3590,
+          "e": 3720
+        },
+        {
+          "t": "harder,",
+          "k": "harder",
+          "s": 3720,
+          "e": 4210
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4550,
+          "e": 4690
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4690,
+          "e": 4770
+        },
+        {
+          "t": "lands",
+          "k": "lands",
+          "s": 4770,
+          "e": 5190
+        },
+        {
+          "t": "further",
+          "k": "further",
+          "s": 5190,
+          "e": 5530
+        },
+        {
+          "t": "away.",
+          "k": "away",
+          "s": 5530,
+          "e": 6000
+        },
+        {
+          "t": "Now",
+          "k": "now",
+          "br": true,
+          "s": 6440,
+          "e": 6590
+        },
+        {
+          "t": "think",
+          "k": "think",
+          "s": 6590,
+          "e": 6870
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 6870,
+          "e": 6950
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 6950,
+          "e": 7010
+        },
+        {
+          "t": "ball",
+          "k": "ball",
+          "s": 7010,
+          "e": 7330
+        },
+        {
+          "t": "going",
+          "k": "going",
+          "s": 7330,
+          "e": 7590
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 7590,
+          "e": 7820
+        },
+        {
+          "t": "fast",
+          "k": "fast",
+          "s": 7820,
+          "e": 8400
+        },
+        {
+          "t": "that,",
+          "k": "that",
+          "s": 8400,
+          "e": 8650
+        },
+        {
+          "t": "while",
+          "k": "while",
+          "s": 8650,
+          "e": 8960
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 8960,
+          "e": 9080
+        },
+        {
+          "t": "falls,",
+          "k": "falls",
+          "s": 9080,
+          "e": 9660
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9920,
+          "e": 10030
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 10030,
+          "e": 10550
+        },
+        {
+          "t": "Earth",
+          "k": "earth",
+          "s": 10550,
+          "e": 10720
+        },
+        {
+          "t": "curves",
+          "k": "curves",
+          "s": 10720,
+          "e": 11090
+        },
+        {
+          "t": "away",
+          "k": "away",
+          "s": 11090,
+          "e": 11370
+        },
+        {
+          "t": "underneath",
+          "k": "underneath",
+          "s": 11370,
+          "e": 11830
+        },
+        {
+          "t": "it.",
+          "k": "it",
+          "s": 11830,
+          "e": 12080
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 12870,
+          "e": 13010
+        },
+        {
+          "t": "falls,",
+          "k": "falls",
+          "s": 13010,
+          "e": 13590
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 13820,
+          "e": 13970
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 13970,
+          "e": 14070
+        },
+        {
+          "t": "falls,",
+          "k": "falls",
+          "s": 14070,
+          "e": 14650
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 14770,
+          "e": 14900
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 14900,
+          "e": 14990
+        },
+        {
+          "t": "never",
+          "k": "never",
+          "s": 14990,
+          "e": 15210
+        },
+        {
+          "t": "lands.",
+          "k": "lands",
+          "s": 15210,
+          "e": 15760
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 16260,
+          "e": 16420
+        },
+        {
+          "t": "goes",
+          "k": "goes",
+          "s": 16420,
+          "e": 16730
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 16730,
+          "e": 16930
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16930,
+          "e": 16990
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 16990,
+          "e": 17220
+        },
+        {
+          "t": "round.",
+          "k": "round",
+          "s": 17220,
+          "e": 17750
+        },
+        {
+          "t": "That",
+          "k": "that",
+          "br": true,
+          "s": 18030,
+          "e": 18300
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 18300,
+          "e": 18430
+        },
+        {
+          "t": "an",
+          "k": "an",
+          "s": 18430,
+          "e": 18510
+        },
+        {
+          "t": "orbit.",
+          "k": "orbit",
+          "s": 18510,
+          "e": 19070
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 19360,
+          "e": 19530
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 19530,
+          "e": 19690
+        },
+        {
+          "t": "falling,",
+          "k": "falling",
+          "s": 19690,
+          "e": 20260
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 20530,
+          "e": 20700
+        },
+        {
+          "t": "missing.",
+          "k": "missing",
+          "s": 20700,
+          "e": 21400
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "image": "art/p14.webp",
+      "layout": "right",
+      "audio": "audio/p14.mp3",
+      "text": "Six minutes.\nOn the grass, there was nothing left to see but a crooked white trail. People began to fold up their chairs.\n\"Is she there?\" said Grandpa.\n\"Not yet,\" said Ada. She had the picture from the cabin on her phone. She wasn't watching the faces. She was watching the tortoise.",
+      "words": [
+        {
+          "t": "Six",
+          "k": "six",
+          "s": 0,
+          "e": 380
+        },
+        {
+          "t": "minutes.",
+          "k": "minutes",
+          "s": 380,
+          "e": 870
+        },
+        {
+          "t": "On",
+          "k": "on",
+          "br": true,
+          "s": 1770,
+          "e": 1910
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 1910,
+          "e": 2000
+        },
+        {
+          "t": "grass,",
+          "k": "grass",
+          "s": 2000,
+          "e": 2390
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 2390,
+          "e": 2510
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2510,
+          "e": 2660
+        },
+        {
+          "t": "nothing",
+          "k": "nothing",
+          "s": 2660,
+          "e": 2990
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 2990,
+          "e": 3180
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 3180,
+          "e": 3280
+        },
+        {
+          "t": "see",
+          "k": "see",
+          "s": 3280,
+          "e": 3580
+        },
+        {
+          "t": "but",
+          "k": "but",
+          "s": 3580,
+          "e": 3740
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3740,
+          "e": 3780
+        },
+        {
+          "t": "crooked",
+          "k": "crooked",
+          "s": 3780,
+          "e": 4170
+        },
+        {
+          "t": "white",
+          "k": "white",
+          "s": 4170,
+          "e": 4440
+        },
+        {
+          "t": "trail.",
+          "k": "trail",
+          "s": 4440,
+          "e": 4900
+        },
+        {
+          "t": "People",
+          "k": "people",
+          "s": 5310,
+          "e": 5620
+        },
+        {
+          "t": "began",
+          "k": "began",
+          "s": 5620,
+          "e": 5930
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 5930,
+          "e": 6020
+        },
+        {
+          "t": "fold",
+          "k": "fold",
+          "s": 6020,
+          "e": 6320
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 6320,
+          "e": 6480
+        },
+        {
+          "t": "their",
+          "k": "their",
+          "s": 6480,
+          "e": 6630
+        },
+        {
+          "t": "chairs.",
+          "k": "chairs",
+          "s": 6630,
+          "e": 7150
+        },
+        {
+          "t": "\"Is",
+          "k": "is",
+          "br": true,
+          "s": 7810,
+          "e": 7940
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 7940,
+          "e": 8150
+        },
+        {
+          "t": "there?\"",
+          "k": "there",
+          "s": 8150,
+          "e": 8420
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 8870,
+          "e": 9070
+        },
+        {
+          "t": "Grandpa.",
+          "k": "grandpa",
+          "s": 9070,
+          "e": 9520
+        },
+        {
+          "t": "\"Not",
+          "k": "not",
+          "br": true,
+          "s": 9970,
+          "e": 10170
+        },
+        {
+          "t": "yet,\"",
+          "k": "yet",
+          "s": 10170,
+          "e": 10590
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 10920,
+          "e": 11180
+        },
+        {
+          "t": "Ada.",
+          "k": "ada",
+          "s": 11180,
+          "e": 11730
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 12310,
+          "e": 12490
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 12490,
+          "e": 12650
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12650,
+          "e": 12750
+        },
+        {
+          "t": "picture",
+          "k": "picture",
+          "s": 12750,
+          "e": 13210
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 13210,
+          "e": 13400
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 13400,
+          "e": 13470
+        },
+        {
+          "t": "cabin",
+          "k": "cabin",
+          "s": 13470,
+          "e": 13890
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 13890,
+          "e": 13990
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 13990,
+          "e": 14110
+        },
+        {
+          "t": "phone.",
+          "k": "phone",
+          "s": 14110,
+          "e": 14620
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 15140,
+          "e": 15350
+        },
+        {
+          "t": "wasn't",
+          "k": "wasn't",
+          "s": 15350,
+          "e": 15680
+        },
+        {
+          "t": "watching",
+          "k": "watching",
+          "s": 15680,
+          "e": 16090
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 16090,
+          "e": 16160
+        },
+        {
+          "t": "faces.",
+          "k": "faces",
+          "s": 16160,
+          "e": 16780
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 16860,
+          "e": 17050
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 17050,
+          "e": 17220
+        },
+        {
+          "t": "watching",
+          "k": "watching",
+          "s": 17220,
+          "e": 17610
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 17610,
+          "e": 17690
+        },
+        {
+          "t": "tortoise.",
+          "k": "tortoise",
+          "s": 17690,
+          "e": 18390
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "image": "art/p15.webp",
+      "layout": "left",
+      "audio": "audio/p15.mp3",
+      "text": "Eight minutes.\nThe spacecraft was nearly empty of fuel now, so it was light, and it was going faster and faster. Everybody weighed four times as much as usual. You can't take a big breath like that. You take small ones, like sips.\nAt that speed, you could go from London to Edinburgh in just over one minute.",
+      "words": [
+        {
+          "t": "Eight",
+          "k": "eight",
+          "s": 180,
+          "e": 410
+        },
+        {
+          "t": "minutes.",
+          "k": "minutes",
+          "s": 410,
+          "e": 930
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 1560,
+          "e": 1630
+        },
+        {
+          "t": "spacecraft",
+          "k": "spacecraft",
+          "s": 1630,
+          "e": 2320
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 2320,
+          "e": 2460
+        },
+        {
+          "t": "nearly",
+          "k": "nearly",
+          "s": 2460,
+          "e": 2730
+        },
+        {
+          "t": "empty",
+          "k": "empty",
+          "s": 2730,
+          "e": 3070
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 3070,
+          "e": 3130
+        },
+        {
+          "t": "fuel",
+          "k": "fuel",
+          "s": 3130,
+          "e": 3420
+        },
+        {
+          "t": "now,",
+          "k": "now",
+          "s": 3420,
+          "e": 3710
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 3710,
+          "e": 3910
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 3910,
+          "e": 4000
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4000,
+          "e": 4130
+        },
+        {
+          "t": "light,",
+          "k": "light",
+          "s": 4130,
+          "e": 4650
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 4650,
+          "e": 4790
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4790,
+          "e": 4850
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 4850,
+          "e": 4960
+        },
+        {
+          "t": "going",
+          "k": "going",
+          "s": 4960,
+          "e": 5210
+        },
+        {
+          "t": "faster",
+          "k": "faster",
+          "s": 5210,
+          "e": 5640
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5640,
+          "e": 5730
+        },
+        {
+          "t": "faster.",
+          "k": "faster",
+          "s": 5730,
+          "e": 6220
+        },
+        {
+          "t": "Everybody",
+          "k": "everybody",
+          "s": 6490,
+          "e": 6930
+        },
+        {
+          "t": "weighed",
+          "k": "weighed",
+          "s": 6930,
+          "e": 7190
+        },
+        {
+          "t": "four",
+          "k": "four",
+          "s": 7190,
+          "e": 7450
+        },
+        {
+          "t": "times",
+          "k": "times",
+          "s": 7450,
+          "e": 7820
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 7820,
+          "e": 7930
+        },
+        {
+          "t": "much",
+          "k": "much",
+          "s": 7930,
+          "e": 8150
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 8150,
+          "e": 8250
+        },
+        {
+          "t": "usual.",
+          "k": "usual",
+          "s": 8250,
+          "e": 8720
+        },
+        {
+          "t": "You",
+          "k": "you",
+          "s": 9090,
+          "e": 9190
+        },
+        {
+          "t": "can't",
+          "k": "can't",
+          "s": 9190,
+          "e": 9500
+        },
+        {
+          "t": "take",
+          "k": "take",
+          "s": 9500,
+          "e": 9700
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 9700,
+          "e": 9740
+        },
+        {
+          "t": "big",
+          "k": "big",
+          "s": 9740,
+          "e": 9920
+        },
+        {
+          "t": "breath",
+          "k": "breath",
+          "s": 9920,
+          "e": 10190
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 10190,
+          "e": 10390
+        },
+        {
+          "t": "that.",
+          "k": "that",
+          "s": 10390,
+          "e": 10880
+        },
+        {
+          "t": "You",
+          "k": "you",
+          "s": 10880,
+          "e": 10990
+        },
+        {
+          "t": "take",
+          "k": "take",
+          "s": 10990,
+          "e": 11180
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 11180,
+          "e": 11460
+        },
+        {
+          "t": "ones,",
+          "k": "ones",
+          "s": 11460,
+          "e": 11940
+        },
+        {
+          "t": "like",
+          "k": "like",
+          "s": 11940,
+          "e": 12130
+        },
+        {
+          "t": "sips.",
+          "k": "sips",
+          "s": 12130,
+          "e": 12670
+        },
+        {
+          "t": "At",
+          "k": "at",
+          "br": true,
+          "s": 13380,
+          "e": 13500
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 13500,
+          "e": 13690
+        },
+        {
+          "t": "speed,",
+          "k": "speed",
+          "s": 13690,
+          "e": 14240
+        },
+        {
+          "t": "you",
+          "k": "you",
+          "s": 14240,
+          "e": 14350
+        },
+        {
+          "t": "could",
+          "k": "could",
+          "s": 14350,
+          "e": 14510
+        },
+        {
+          "t": "go",
+          "k": "go",
+          "s": 14510,
+          "e": 14670
+        },
+        {
+          "t": "from",
+          "k": "from",
+          "s": 14670,
+          "e": 14880
+        },
+        {
+          "t": "London",
+          "k": "london",
+          "s": 14880,
+          "e": 15270
+        },
+        {
+          "t": "to",
+          "k": "to",
+          "s": 15270,
+          "e": 15380
+        },
+        {
+          "t": "Edinburgh",
+          "k": "edinburgh",
+          "s": 15380,
+          "e": 15860
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 16000,
+          "e": 16090
+        },
+        {
+          "t": "just",
+          "k": "just",
+          "s": 16090,
+          "e": 16320
+        },
+        {
+          "t": "over",
+          "k": "over",
+          "s": 16320,
+          "e": 16500
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 16500,
+          "e": 16710
+        },
+        {
+          "t": "minute.",
+          "k": "minute-time",
+          "s": 16710,
+          "e": 17280
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "image": "art/p16.webp",
+      "layout": "right",
+      "audio": "audio/p16.mp3",
+      "text": "Then, not quite nine minutes after they left the ground, the engine stopped.\nIt was very quiet. Mum's arms came up in front of her, all by themselves, as if the sea had lifted them. A pen went slowly past her nose.",
+      "words": [
+        {
+          "t": "Then,",
+          "k": "then",
+          "s": 280,
+          "e": 740
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 980,
+          "e": 1180
+        },
+        {
+          "t": "quite",
+          "k": "quite",
+          "s": 1180,
+          "e": 1430
+        },
+        {
+          "t": "nine",
+          "k": "nine",
+          "s": 1430,
+          "e": 1730
+        },
+        {
+          "t": "minutes",
+          "k": "minutes",
+          "s": 1730,
+          "e": 2050
+        },
+        {
+          "t": "after",
+          "k": "after",
+          "s": 2050,
+          "e": 2320
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 2320,
+          "e": 2440
+        },
+        {
+          "t": "left",
+          "k": "left",
+          "s": 2440,
+          "e": 2640
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2640,
+          "e": 2740
+        },
+        {
+          "t": "ground,",
+          "k": "ground",
+          "s": 2740,
+          "e": 3410
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 3410,
+          "e": 3540
+        },
+        {
+          "t": "engine",
+          "k": "engine",
+          "s": 3540,
+          "e": 3890
+        },
+        {
+          "t": "stopped.",
+          "k": "stopped",
+          "s": 3890,
+          "e": 4450
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 5030,
+          "e": 5160
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 5160,
+          "e": 5320
+        },
+        {
+          "t": "very",
+          "k": "very",
+          "s": 5320,
+          "e": 5610
+        },
+        {
+          "t": "quiet.",
+          "k": "quiet",
+          "s": 5610,
+          "e": 6210
+        },
+        {
+          "t": "Mum's",
+          "k": "mum's",
+          "s": 6750,
+          "e": 7080
+        },
+        {
+          "t": "arms",
+          "k": "arms",
+          "s": 7080,
+          "e": 7440
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 7440,
+          "e": 7660
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 7660,
+          "e": 7770
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 7770,
+          "e": 7890
+        },
+        {
+          "t": "front",
+          "k": "front",
+          "s": 7890,
+          "e": 8150
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 8150,
+          "e": 8250
+        },
+        {
+          "t": "her,",
+          "k": "her",
+          "s": 8250,
+          "e": 8470
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 8700,
+          "e": 8890
+        },
+        {
+          "t": "by",
+          "k": "by",
+          "s": 8890,
+          "e": 9050
+        },
+        {
+          "t": "themselves,",
+          "k": "themselves",
+          "s": 9050,
+          "e": 9740
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 10060,
+          "e": 10210
+        },
+        {
+          "t": "if",
+          "k": "if",
+          "s": 10210,
+          "e": 10330
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10330,
+          "e": 10420
+        },
+        {
+          "t": "sea",
+          "k": "sea",
+          "s": 10420,
+          "e": 10700
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 10700,
+          "e": 10860
+        },
+        {
+          "t": "lifted",
+          "k": "lifted",
+          "s": 10860,
+          "e": 11170
+        },
+        {
+          "t": "them.",
+          "k": "them",
+          "s": 11170,
+          "e": 11410
+        },
+        {
+          "t": "A",
+          "k": "a",
+          "s": 12390,
+          "e": 12450
+        },
+        {
+          "t": "pen",
+          "k": "pen",
+          "s": 12450,
+          "e": 12780
+        },
+        {
+          "t": "went",
+          "k": "went",
+          "s": 12780,
+          "e": 12970
+        },
+        {
+          "t": "slowly",
+          "k": "slowly",
+          "s": 12970,
+          "e": 13390
+        },
+        {
+          "t": "past",
+          "k": "past",
+          "s": 13390,
+          "e": 13710
+        },
+        {
+          "t": "her",
+          "k": "her",
+          "s": 13710,
+          "e": 13780
+        },
+        {
+          "t": "nose.",
+          "k": "nose",
+          "s": 13780,
+          "e": 14310
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "image": "art/p17.webp",
+      "layout": "inset",
+      "audio": "audio/p17.mp3",
+      "text": "And on the end of his string, with no hurry at all, a small green tortoise turned over, and floated.",
+      "words": [
+        {
+          "t": "And",
+          "k": "and",
+          "s": 220,
+          "e": 390
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 390,
+          "e": 480
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 480,
+          "e": 600
+        },
+        {
+          "t": "end",
+          "k": "end",
+          "s": 600,
+          "e": 800
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 800,
+          "e": 870
+        },
+        {
+          "t": "his",
+          "k": "his",
+          "s": 870,
+          "e": 1000
+        },
+        {
+          "t": "string,",
+          "k": "string",
+          "s": 1000,
+          "e": 1450
+        },
+        {
+          "t": "with",
+          "k": "with",
+          "s": 1590,
+          "e": 1720
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 1720,
+          "e": 1960
+        },
+        {
+          "t": "hurry",
+          "k": "hurry",
+          "s": 1960,
+          "e": 2250
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 2250,
+          "e": 2440
+        },
+        {
+          "t": "all,",
+          "k": "all",
+          "s": 2440,
+          "e": 2790
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 3020,
+          "e": 3080
+        },
+        {
+          "t": "small",
+          "k": "small",
+          "s": 3080,
+          "e": 3530
+        },
+        {
+          "t": "green",
+          "k": "green",
+          "s": 3530,
+          "e": 3820
+        },
+        {
+          "t": "tortoise",
+          "k": "tortoise",
+          "s": 3820,
+          "e": 4320
+        },
+        {
+          "t": "turned",
+          "k": "turned",
+          "s": 4320,
+          "e": 4630
+        },
+        {
+          "t": "over,",
+          "k": "over",
+          "s": 4630,
+          "e": 4940
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5240,
+          "e": 5420
+        },
+        {
+          "t": "floated.",
+          "k": "floated",
+          "s": 5420,
+          "e": 6000
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "image": "art/p18.webp",
+      "layout": "left",
+      "audio": "audio/p18.mp3",
+      "text": "Ada had thought that she would shout. She didn't. She held out one hand, flat, and lifted it slowly into the air.\n\"She's there,\" said Ada.\nFar out at sea, the bottom part of the rocket came down backwards, all on its own, and landed standing up, on a ship.",
+      "words": [
+        {
+          "t": "Ada",
+          "k": "ada",
+          "s": 390,
+          "e": 900
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 900,
+          "e": 1020
+        },
+        {
+          "t": "thought",
+          "k": "thought",
+          "s": 1020,
+          "e": 1340
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 1340,
+          "e": 1430
+        },
+        {
+          "t": "she",
+          "k": "she",
+          "s": 1430,
+          "e": 1590
+        },
+        {
+          "t": "would",
+          "k": "would",
+          "s": 1590,
+          "e": 1730
+        },
+        {
+          "t": "shout.",
+          "k": "shout",
+          "s": 1730,
+          "e": 2260
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 2690,
+          "e": 2880
+        },
+        {
+          "t": "didn't.",
+          "k": "didn't",
+          "s": 2880,
+          "e": 3340
+        },
+        {
+          "t": "She",
+          "k": "she",
+          "s": 3940,
+          "e": 4080
+        },
+        {
+          "t": "held",
+          "k": "held",
+          "s": 4080,
+          "e": 4330
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 4330,
+          "e": 4490
+        },
+        {
+          "t": "one",
+          "k": "one",
+          "s": 4490,
+          "e": 4760
+        },
+        {
+          "t": "hand,",
+          "k": "hand",
+          "s": 4760,
+          "e": 5150
+        },
+        {
+          "t": "flat,",
+          "k": "flat",
+          "s": 5150,
+          "e": 5810
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 5810,
+          "e": 5980
+        },
+        {
+          "t": "lifted",
+          "k": "lifted",
+          "s": 5980,
+          "e": 6330
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 6330,
+          "e": 6450
+        },
+        {
+          "t": "slowly",
+          "k": "slowly",
+          "s": 6450,
+          "e": 6930
+        },
+        {
+          "t": "into",
+          "k": "into",
+          "s": 6930,
+          "e": 7150
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 7150,
+          "e": 7290
+        },
+        {
+          "t": "air.",
+          "k": "air",
+          "s": 7290,
+          "e": 7600
+        },
+        {
+          "t": "\"She's",
+          "k": "she's",
+          "br": true,
+          "s": 8800,
+          "e": 9060
+        },
+        {
+          "t": "there,\"",
+          "k": "there",
+          "s": 9060,
+          "e": 9480
+        },
+        {
+          "t": "said",
+          "k": "said",
+          "s": 9740,
+          "e": 10010
+        },
+        {
+          "t": "Ada.",
+          "k": "ada",
+          "s": 10010,
+          "e": 10730
+        },
+        {
+          "t": "Far",
+          "k": "far",
+          "br": true,
+          "s": 11130,
+          "e": 11440
+        },
+        {
+          "t": "out",
+          "k": "out",
+          "s": 11440,
+          "e": 11680
+        },
+        {
+          "t": "at",
+          "k": "at",
+          "s": 11680,
+          "e": 11780
+        },
+        {
+          "t": "sea,",
+          "k": "sea",
+          "s": 11780,
+          "e": 12160
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12160,
+          "e": 12270
+        },
+        {
+          "t": "bottom",
+          "k": "bottom",
+          "s": 12270,
+          "e": 12630
+        },
+        {
+          "t": "part",
+          "k": "part",
+          "s": 12630,
+          "e": 12890
+        },
+        {
+          "t": "of",
+          "k": "of",
+          "s": 12890,
+          "e": 12970
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12970,
+          "e": 13070
+        },
+        {
+          "t": "rocket",
+          "k": "rocket",
+          "s": 13070,
+          "e": 13410
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 13410,
+          "e": 13690
+        },
+        {
+          "t": "down",
+          "k": "down",
+          "s": 13690,
+          "e": 13950
+        },
+        {
+          "t": "backwards,",
+          "k": "backwards",
+          "s": 13950,
+          "e": 14620
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 15070,
+          "e": 15280
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 15280,
+          "e": 15380
+        },
+        {
+          "t": "its",
+          "k": "its",
+          "s": 15380,
+          "e": 15560
+        },
+        {
+          "t": "own,",
+          "k": "own",
+          "s": 15560,
+          "e": 15970
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 16260,
+          "e": 16410
+        },
+        {
+          "t": "landed",
+          "k": "landed",
+          "s": 16410,
+          "e": 16800
+        },
+        {
+          "t": "standing",
+          "k": "standing",
+          "s": 16800,
+          "e": 17260
+        },
+        {
+          "t": "up,",
+          "k": "up",
+          "s": 17260,
+          "e": 17580
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 18180,
+          "e": 18330
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 18330,
+          "e": 18360
+        },
+        {
+          "t": "ship.",
+          "k": "ship",
+          "s": 18360,
+          "e": 18820
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "image": "art/p19.webp",
+      "layout": "right",
+      "audio": "audio/p19.mp3",
+      "text": "People say that there is no gravity up there. There is. It is nearly as strong as it is on the ground.\nThe crew float because they are falling. Mum, and Hurry, and the pen are all falling together, all the way round the world, and missing it every time.\nIt takes them ninety minutes. Then they do it again.",
+      "words": [
+        {
+          "t": "People",
+          "k": "people",
+          "s": 0,
+          "e": 300
+        },
+        {
+          "t": "say",
+          "k": "say",
+          "s": 300,
+          "e": 530
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 530,
+          "e": 650
+        },
+        {
+          "t": "there",
+          "k": "there",
+          "s": 650,
+          "e": 830
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 830,
+          "e": 990
+        },
+        {
+          "t": "no",
+          "k": "no",
+          "s": 990,
+          "e": 1150
+        },
+        {
+          "t": "gravity",
+          "k": "gravity",
+          "s": 1150,
+          "e": 1600
+        },
+        {
+          "t": "up",
+          "k": "up",
+          "s": 1600,
+          "e": 1720
+        },
+        {
+          "t": "there.",
+          "k": "there",
+          "s": 1720,
+          "e": 2010
+        },
+        {
+          "t": "There",
+          "k": "there",
+          "s": 2440,
+          "e": 2640
+        },
+        {
+          "t": "is.",
+          "k": "is",
+          "s": 2640,
+          "e": 3000
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "s": 3210,
+          "e": 3380
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 3380,
+          "e": 3510
+        },
+        {
+          "t": "nearly",
+          "k": "nearly",
+          "s": 3510,
+          "e": 3840
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 3840,
+          "e": 3930
+        },
+        {
+          "t": "strong",
+          "k": "strong",
+          "s": 3930,
+          "e": 4260
+        },
+        {
+          "t": "as",
+          "k": "as",
+          "s": 4260,
+          "e": 4380
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 4380,
+          "e": 4510
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 4510,
+          "e": 4650
+        },
+        {
+          "t": "on",
+          "k": "on",
+          "s": 4650,
+          "e": 4760
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 4760,
+          "e": 4840
+        },
+        {
+          "t": "ground.",
+          "k": "ground",
+          "s": 4840,
+          "e": 5380
+        },
+        {
+          "t": "The",
+          "k": "the",
+          "br": true,
+          "s": 5590,
+          "e": 5690
+        },
+        {
+          "t": "crew",
+          "k": "crew",
+          "s": 5690,
+          "e": 5970
+        },
+        {
+          "t": "float",
+          "k": "float",
+          "s": 5970,
+          "e": 6570
+        },
+        {
+          "t": "because",
+          "k": "because",
+          "s": 6570,
+          "e": 6890
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 6890,
+          "e": 7050
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 7050,
+          "e": 7150
+        },
+        {
+          "t": "falling.",
+          "k": "falling",
+          "s": 7150,
+          "e": 7700
+        },
+        {
+          "t": "Mum,",
+          "k": "mum",
+          "s": 7940,
+          "e": 8300
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 8540,
+          "e": 8690
+        },
+        {
+          "t": "Hurry,",
+          "k": "hurry",
+          "s": 8690,
+          "e": 9150
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 9390,
+          "e": 9530
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9530,
+          "e": 9600
+        },
+        {
+          "t": "pen",
+          "k": "pen",
+          "s": 9600,
+          "e": 9930
+        },
+        {
+          "t": "are",
+          "k": "are",
+          "s": 9930,
+          "e": 10020
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 10020,
+          "e": 10180
+        },
+        {
+          "t": "falling",
+          "k": "falling",
+          "s": 10180,
+          "e": 10580
+        },
+        {
+          "t": "together,",
+          "k": "together",
+          "s": 10580,
+          "e": 11020
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 11330,
+          "e": 11520
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 11520,
+          "e": 11610
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 11610,
+          "e": 11770
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 11770,
+          "e": 12060
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 12060,
+          "e": 12140
+        },
+        {
+          "t": "world,",
+          "k": "world",
+          "s": 12140,
+          "e": 12530
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12880,
+          "e": 13070
+        },
+        {
+          "t": "missing",
+          "k": "missing",
+          "s": 13070,
+          "e": 13430
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 13430,
+          "e": 13560
+        },
+        {
+          "t": "every",
+          "k": "every",
+          "s": 13560,
+          "e": 13840
+        },
+        {
+          "t": "time.",
+          "k": "time",
+          "s": 13840,
+          "e": 14240
+        },
+        {
+          "t": "It",
+          "k": "it",
+          "br": true,
+          "s": 14620,
+          "e": 14760
+        },
+        {
+          "t": "takes",
+          "k": "takes",
+          "s": 14760,
+          "e": 15050
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 15050,
+          "e": 15210
+        },
+        {
+          "t": "ninety",
+          "k": "ninety",
+          "s": 15210,
+          "e": 15600
+        },
+        {
+          "t": "minutes.",
+          "k": "minutes",
+          "s": 15600,
+          "e": 16150
+        },
+        {
+          "t": "Then",
+          "k": "then",
+          "s": 16980,
+          "e": 17160
+        },
+        {
+          "t": "they",
+          "k": "they",
+          "s": 17160,
+          "e": 17290
+        },
+        {
+          "t": "do",
+          "k": "do",
+          "s": 17290,
+          "e": 17430
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 17430,
+          "e": 17550
+        },
+        {
+          "t": "again.",
+          "k": "again",
+          "s": 17550,
+          "e": 18120
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "image": "art/p20.webp",
+      "layout": "inset-right",
+      "audio": "audio/p20.mp3",
+      "text": "Hurry is made up. But he would not be the first tortoise in space.\nIn nineteen sixty-eight, before any person had gone so far, two real tortoises flew all the way round the Moon. They came home safely, and a little thinner.\nNobody had told them that it was a race.",
+      "words": [
+        {
+          "t": "Hurry",
+          "k": "hurry",
+          "s": 200,
+          "e": 480
+        },
+        {
+          "t": "is",
+          "k": "is",
+          "s": 480,
+          "e": 620
+        },
+        {
+          "t": "made",
+          "k": "made",
+          "s": 620,
+          "e": 820
+        },
+        {
+          "t": "up.",
+          "k": "up",
+          "s": 820,
+          "e": 1140
+        },
+        {
+          "t": "But",
+          "k": "but",
+          "s": 1700,
+          "e": 1870
+        },
+        {
+          "t": "he",
+          "k": "he",
+          "s": 1870,
+          "e": 1960
+        },
+        {
+          "t": "would",
+          "k": "would",
+          "s": 1960,
+          "e": 2090
+        },
+        {
+          "t": "not",
+          "k": "not",
+          "s": 2090,
+          "e": 2280
+        },
+        {
+          "t": "be",
+          "k": "be",
+          "s": 2280,
+          "e": 2440
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 2440,
+          "e": 2520
+        },
+        {
+          "t": "first",
+          "k": "first",
+          "s": 2520,
+          "e": 2850
+        },
+        {
+          "t": "tortoise",
+          "k": "tortoise",
+          "s": 2850,
+          "e": 3240
+        },
+        {
+          "t": "in",
+          "k": "in",
+          "s": 3240,
+          "e": 3330
+        },
+        {
+          "t": "space.",
+          "k": "space",
+          "s": 3330,
+          "e": 3890
+        },
+        {
+          "t": "In",
+          "k": "in",
+          "br": true,
+          "s": 4530,
+          "e": 4630
+        },
+        {
+          "t": "nineteen",
+          "k": "nineteen",
+          "s": 4630,
+          "e": 4990
+        },
+        {
+          "t": "sixty-eight,",
+          "k": "sixty-eight",
+          "s": 4990,
+          "e": 5650
+        },
+        {
+          "t": "before",
+          "k": "before",
+          "s": 5650,
+          "e": 6040
+        },
+        {
+          "t": "any",
+          "k": "any",
+          "s": 6040,
+          "e": 6200
+        },
+        {
+          "t": "person",
+          "k": "person",
+          "s": 6200,
+          "e": 6590
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 6590,
+          "e": 6720
+        },
+        {
+          "t": "gone",
+          "k": "gone",
+          "s": 6720,
+          "e": 6930
+        },
+        {
+          "t": "so",
+          "k": "so",
+          "s": 6930,
+          "e": 7150
+        },
+        {
+          "t": "far,",
+          "k": "far",
+          "s": 7150,
+          "e": 7620
+        },
+        {
+          "t": "two",
+          "k": "two",
+          "s": 8030,
+          "e": 8310
+        },
+        {
+          "t": "real",
+          "k": "real",
+          "s": 8310,
+          "e": 8560
+        },
+        {
+          "t": "tortoises",
+          "k": "tortoises",
+          "s": 8560,
+          "e": 9150
+        },
+        {
+          "t": "flew",
+          "k": "flew",
+          "s": 9150,
+          "e": 9410
+        },
+        {
+          "t": "all",
+          "k": "all",
+          "s": 9410,
+          "e": 9590
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 9590,
+          "e": 9660
+        },
+        {
+          "t": "way",
+          "k": "way",
+          "s": 9660,
+          "e": 9860
+        },
+        {
+          "t": "round",
+          "k": "round",
+          "s": 9860,
+          "e": 10140
+        },
+        {
+          "t": "the",
+          "k": "the",
+          "s": 10140,
+          "e": 10220
+        },
+        {
+          "t": "Moon.",
+          "k": "moon",
+          "s": 10220,
+          "e": 10630
+        },
+        {
+          "t": "They",
+          "k": "they",
+          "s": 11010,
+          "e": 11130
+        },
+        {
+          "t": "came",
+          "k": "came",
+          "s": 11130,
+          "e": 11440
+        },
+        {
+          "t": "home",
+          "k": "home",
+          "s": 11440,
+          "e": 11670
+        },
+        {
+          "t": "safely,",
+          "k": "safely",
+          "s": 11670,
+          "e": 12250
+        },
+        {
+          "t": "and",
+          "k": "and",
+          "s": 12580,
+          "e": 12730
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 12730,
+          "e": 12790
+        },
+        {
+          "t": "little",
+          "k": "little",
+          "s": 12790,
+          "e": 13040
+        },
+        {
+          "t": "thinner.",
+          "k": "thinner",
+          "s": 13040,
+          "e": 13490
+        },
+        {
+          "t": "Nobody",
+          "k": "nobody",
+          "br": true,
+          "s": 14290,
+          "e": 14650
+        },
+        {
+          "t": "had",
+          "k": "had",
+          "s": 14650,
+          "e": 14800
+        },
+        {
+          "t": "told",
+          "k": "told",
+          "s": 14800,
+          "e": 15090
+        },
+        {
+          "t": "them",
+          "k": "them",
+          "s": 15090,
+          "e": 15250
+        },
+        {
+          "t": "that",
+          "k": "that",
+          "s": 15250,
+          "e": 15400
+        },
+        {
+          "t": "it",
+          "k": "it",
+          "s": 15400,
+          "e": 15470
+        },
+        {
+          "t": "was",
+          "k": "was",
+          "s": 15470,
+          "e": 15610
+        },
+        {
+          "t": "a",
+          "k": "a",
+          "s": 15610,
+          "e": 15650
+        },
+        {
+          "t": "race.",
+          "k": "race",
+          "s": 15650,
+          "e": 16140
+        }
+      ]
+    }
+  ]
+}
