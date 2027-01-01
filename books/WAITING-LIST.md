@@ -15,6 +15,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 ## Story ready
 
 - Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly
+- The Missing Key · Year 2 · Mysteries · Ben
 
 ## Kas's ideas
 
@@ -24,7 +25,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - How a Lift Knows Where to Stop · Year 3 · The real world
 - The Locked Room · Year 5 · Mysteries · Idris
 - Pip and the Jam Feet · Reception · Everyday stories · Pip
-- The Missing Key · Year 2 · Mysteries · Ben
 - Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl
 - Down to the Deepest Place · Year 4 · The real world
 - The Bubble That Did Not Pop · Reception · Strange and funny

@@ -1,0 +1,177 @@
+{
+  "id": "the-missing-key",
+  "title": "The Missing Key",
+  "band": "y2",
+  "topic": "Mysteries",
+  "series": "Ben",
+  "cloth": "sage",
+  "coverPage": 13,
+  "endPage": 15,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "\"Ben,\" said Gran, \"have you seen the key to the shed? I hung it up last night, over the boots. Now it's gone.\"\nBen had not seen it. But he knew what to do. He put on his boots, and he got his notebook.",
+    "It had rained all night, and the garden was all mud.\nBy the shed, Ben found a clue. It was a mark in the mud, in the shape of a key.\nBut there was no key in it.",
+    "\"The key was here,\" said Ben, \"and then it went away.\"\nKeys can't walk. So somebody had moved it.",
+    "Was it Hetty the hen? Hetty picks things up in her beak.\nBut Hetty was in the hen house with the door shut. She did not want to get her feet wet.",
+    "Then Ben found one more key mark. It was in the flower bed.\nHe found another one in the sandpit.\nThe key was going all round the garden!",
+    "Was it Dot the dog? Dot puts things in holes.\nBen looked in all of her holes. He found a bone, a sock, and a spoon that Gran had been looking for since May.\nHe did not find a key.",
+    "Was it Tom? Tom was mending his bike.\n\"I've been here since breakfast,\" said Tom. \"I haven't moved.\"\nIt was true. A snail was asleep on his shoe.",
+    "Ben went back to look at the first mark again.\nNow there were two.\nBen stood very still. \"It was here,\" he whispered. \"It was here just now, when I wasn't looking.\"",
+    "He ran to tell Gran. He ran up the path, over the step, and across the hard kitchen floor.\nPat, click. Pat, click. Pat, click.\nBen stopped. The noise stopped too.",
+    "He took one step. Pat.\nHe took one more step. Click.\nSomebody was coming after him!\nBen turned round, as fast as he could. Nobody was there.",
+    "He sat down with his notebook, and he looked at all his drawings.\nThen he saw something that he had not seen before.\nEvery key mark was in the middle of a boot mark.",
+    "It was not a very big boot. It was about as big as...\nBen put his left foot down. Pat.\nHe put his right foot down. Click.\nThen, very slowly, he turned up his right boot.",
+    "There was the key. It was stuck in the mud, on the bottom of his boot.\nIt had dropped off its hook in the night, and Ben had stood on it.\n\"It was me,\" said Ben. \"I've been looking for me!\"",
+    "But the mud had gone as hard as a brick.\nBen pulled. Tom pulled. Gran pulled.\nThe key would not come off the boot, and the boot would not come off Ben.\n\"Well,\" said Gran, \"we still have to open the shed.\"",
+    "So Tom took his arms, and Gran took his legs.\nThey put Ben's boot up to the lock, and they turned him all the way round.\nClick!",
+    "The shed was dark inside. There were pots and a spade. And on a hook by the window, there was a big old key, just like the first one.\n\"Oh,\" said Gran. \"So that's where I put the other one.\""
+  ],
+  "layouts": [
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "right",
+    "inset"
+  ],
+  "newWords": {
+    "shed": {
+      "phonics": [
+        "sh",
+        "e",
+        "d"
+      ]
+    },
+    "rained": {
+      "phonics": [
+        "r",
+        "ai",
+        "n",
+        "ed"
+      ]
+    },
+    "mark": {
+      "phonics": [
+        "m",
+        "ar",
+        "k"
+      ]
+    },
+    "keys": {
+      "phonics": [
+        "k",
+        "ey",
+        "s"
+      ]
+    },
+    "picks": {
+      "phonics": [
+        "p",
+        "i",
+        "ck",
+        "s"
+      ]
+    },
+    "sandpit": {
+      "phonics": [
+        "sand",
+        "pit"
+      ]
+    },
+    "puts": {
+      "phonics": [
+        "p",
+        "u",
+        "t",
+        "s"
+      ]
+    },
+    "holes": {
+      "phonics": [
+        "h",
+        "o-e",
+        "l",
+        "s"
+      ]
+    },
+    "bone": {
+      "phonics": [
+        "b",
+        "o-e",
+        "n"
+      ]
+    },
+    "bike": {
+      "phonics": [
+        "b",
+        "i-e",
+        "k"
+      ]
+    },
+    "breakfast": {
+      "phonics": [
+        "break",
+        "fast"
+      ]
+    },
+    "drawings": {
+      "phonics": [
+        "draw",
+        "ings"
+      ]
+    },
+    "ben's": {
+      "phonics": [
+        "b",
+        "e",
+        "n",
+        "'s"
+      ]
+    },
+    "pots": {
+      "phonics": [
+        "p",
+        "o",
+        "t",
+        "s"
+      ]
+    },
+    "spade": {
+      "phonics": [
+        "s",
+        "p",
+        "a-e",
+        "d"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil, few objects, simple backgrounds, no letters or numbers anywhere. Use the same characters as Who Ate the Cake? and Ben and the Snowy Kitchen (see `books/who-ate-the-cake/hero.webp` if it is there, and both books' pictures): Ben is about seven, with brown skin, short curly black hair and a yellow T-shirt; Tom is his big brother, in a green jumper; Gran has grey hair and a blue apron; Dot is a small brown dog; Hetty is a white hen. Ben wears blue shorts and big dark green wellies all the way through. The garden is wet and bright after rain. The shed is small, old and blue, with a big iron lock. The key is large, old and iron, with a round ring at one end and two square teeth at the other. The clues must be exact, because the child solves the mystery from the pictures. Every key mark is in the middle of a boot mark, and it is always the same boot, the right one. Ben never shows the bottom of his boots before page 12. The notebook shows only small drawings.",
+  "pictures": {
+    "p01": "The back door, from inside. An empty hook on the wall, and under it a row of muddy boots. Gran points at the hook. Ben has one welly on and is pulling up the other, with his notebook under his arm.",
+    "p02": "Ben crouches by the blue shed and points at the mud. There is a clear key shape pressed into it, in the middle of a boot mark. Other boot marks lead to it.",
+    "p03": "Close up: Ben's notebook, with his pencil drawing of the key mark. He has drawn the boot mark round it too. His face is serious over the top of the page.",
+    "p04": "Hetty looks out of the small window of the hen house at the rain puddles, very cross. Her door is shut, and there are no hen footprints in the mud outside.",
+    "p05": "The garden from above, with Ben in the middle. One key mark in the brown earth between the tulips, and one in the yellow sand, each in the middle of a boot mark. A line of boot marks joins them.",
+    "p06": "Ben holds up a muddy spoon. Dot sits beside three neat holes, with a bone, a striped sock and a guilty face.",
+    "p07": "Tom sits on the path beside an upside-down bike, with oil on his hands. A small snail is fast asleep on the toe of his shoe.",
+    "p08": "Ben by the shed, with his arms held out and his eyes wide. In the mud are two key marks, each in the middle of a boot mark, one a little way behind the other. Dot looks at them too.",
+    "p09": "Ben has stopped in the middle of the kitchen tiles with one foot in the air and his head on one side, listening. Muddy boot marks behind him.",
+    "p10": "Ben spins round in the empty kitchen with his curls flying and his notebook up in front of him. Only Dot is there, in the doorway, with her head on one side.",
+    "p11": "Close up over Ben's shoulder: the open notebook, with four small drawings. Each one is a boot mark with a key shape in the middle. Ben's finger points at one of them.",
+    "p12": "Ben sits on a kitchen chair and holds his right welly with both hands. He is just beginning to turn it over. We can't see the bottom of it yet. His mouth is a small round O.",
+    "p13": "Ben, big and whole, on plain cream: he sits and holds up his right boot to show us the bottom. Stuck in the thick brown mud is the big iron key. He is amazed and delighted. This is the title page picture too.",
+    "p14": "Gran and Tom in a line, pulling hard at Ben's boot. Ben sits on the floor and holds on to the table leg. Dot pulls at Gran's apron.",
+    "p15": "Outside the blue shed. Tom and Gran hold Ben flat in the air between them, like a plank, with the bottom of his boot against the lock. He is halfway round, upside down and laughing, and the door is just opening.",
+    "p16": "Inside the shed, in a beam of sun: a second big iron key hangs on a hook. Gran has her hand over her mouth. Ben, standing on one leg with the key still on his boot, looks at her."
+  }
+}
