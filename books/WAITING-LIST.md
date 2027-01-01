@@ -12,9 +12,9 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-## Story ready
+- The Quiet Witness · Year 6 · Mysteries · Idris · Antigravity, 1 Jan 2027
 
-- The Quiet Witness · Year 6 · Mysteries · Idris
+## Story ready
 
 ## Kas's ideas
 
