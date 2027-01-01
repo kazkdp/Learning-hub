@@ -273,6 +273,19 @@
       "endPage": 7,
       "cover": "books/the-longest-marble-run-in-the-world/cover.webp",
       "book": "books/the-longest-marble-run-in-the-world/book.json"
+    },
+    {
+      "id": "the-thing-in-locker-nineteen",
+      "title": "The Thing in Locker Nineteen",
+      "band": "y4",
+      "pageCount": 17,
+      "topic": "Strange and funny",
+      "cloth": "lavender",
+      "ground": "#4B2858",
+      "ink": "#FFF0C4",
+      "endPage": 14,
+      "cover": "books/the-thing-in-locker-nineteen/cover.webp",
+      "book": "books/the-thing-in-locker-nineteen/book.json"
     }
   ]
 }

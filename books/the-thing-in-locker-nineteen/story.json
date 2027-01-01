@@ -5,6 +5,32 @@
   "topic": "Strange and funny",
   "cloth": "lavender",
   "coverPage": 4,
+  "cover": {
+    "page": 3,
+    "ground": "#4B2858",
+    "ink": "#FFF0C4",
+    "title": [
+      "The Thing in",
+      "Locker Nineteen"
+    ],
+    "letters": "storybook",
+    "zoom": 1.35,
+    "x": 0.51,
+    "y": 0.5,
+    "wash": 0.58,
+    "floor": 0.93,
+    "holes": [
+      [
+        0.49,
+        0.72
+      ],
+      [
+        0.4,
+        0.84
+      ]
+    ]
+  },
+  "endPage": 14,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [
     "Every noise in the school came down the bottom corridor. Kofi knew them all. There was the bang of the fire door, and the squeak of wet trainers. There was Mrs Dunn's whistle, and forty lunchboxes, and Bea, who was in his class and had never whispered in her life.",
