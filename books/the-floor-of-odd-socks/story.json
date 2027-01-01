@@ -1,0 +1,220 @@
+{
+  "id": "the-floor-of-odd-socks",
+  "title": "The Floor of Odd Socks",
+  "band": "y2",
+  "topic": "Strange and funny",
+  "series": "Juno and the Lift",
+  "cloth": "lavender",
+  "coverPage": 7,
+  "endPage": 13,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Juno had a best pair of socks. They were yellow, with red spots.\nOn Friday, one of them was gone.",
+    "She looked under the bed. She looked in the washing machine.\nShe looked at Tuppence.\n\"Open,\" said Juno.\nTuppence opened. There was no sock in there.",
+    "So Juno put on one spotty sock and one blue sock.\nIt felt wrong. Nobody else could see it, because of her boots.\nBut her left foot knew, and her right foot knew.",
+    "After school, she pressed the buttons in order. One. Two. Three. Four. Five.\nAbove five, there was one more button.\nIt was made of wool.",
+    "When there is a next button, you press it. It was warm, and it went in without a sound.\n\"Six,\" said Juno.\nUp went the lift, past toast, past the trumpet, past the plant, past the cat, and past home.",
+    "The doors opened, and there were socks.\nThere were rows and rows of socks, all the way up to the sky. Each one had its own peg.\nEvery one of them was odd.",
+    "Juno saw it straight away. They were in order.\nThey went from white, to cream, to yellow, to gold. They went from very small to very big.\n\"Oh,\" said Juno.\nIt was the best thing she had ever seen.",
+    "\"Please wipe your paws,\" said somebody.\nA tall grey bird stood there on one leg. On that leg he had one black sock.\n\"My name is Mr Stilt,\" he said. \"I look after the lost ones.\"",
+    "\"How do they get here?\" said Juno.\n\"Washing machines, mostly,\" said Mr Stilt. \"One of them goes, and one of them stays. I find out where each one should be. It takes me all day.\"\nHe shut his eyes, he was so happy. \"All day,\" he said.",
+    "Juno walked along the yellow ones. Stripes. Stars. Ducks.\nSpots!\n\"That one is mine,\" said Juno.",
+    "\"Then you must take it,\" said Mr Stilt. \"But there will be a gap.\"\nThey both looked at the row{row-line}. They both thought about the gap.\nNeither of them liked it.",
+    "Juno sat down and took off her boots.\nShe took off the blue sock. She put on the spotty one.\nNow her left foot was happy, and her right foot was happy.\nAnd she had one blue sock in her hand.",
+    "\"Would this help?\" said Juno.\nMr Stilt took it past the greens. He took it all the way to the blues.\n\"Here,\" he said. \"Just after the sky, and just before the sea.\"\nThen they moved every sock along by one, until there was no gap at all.",
+    "The lift came back. It always does.\n\"Don't you ever put your other foot down?\" said Juno.\n\"I couldn't,\" said Mr Stilt. \"The floor is cold, and I have only got one sock.\"",
+    "At home, Juno opened her drawer. There was the other blue sock, all by itself.\nShe looked at it for a long time.\nThen she shut the drawer. But she didn't shut it all the way.",
+    "In the morning, it was gone.\nAnd high above the roof, Mr Stilt had two socks that were just the same. He had never had that before. He did not know where to hang them.\nSo he moved all the others along, and he put the two blue ones on.\nThen he put both his feet down."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right"
+  ],
+  "newWords": {
+    "spots": {
+      "phonics": [
+        "s",
+        "p",
+        "o",
+        "t",
+        "s"
+      ]
+    },
+    "machine": {
+      "phonics": [
+        "ma",
+        "chine"
+      ]
+    },
+    "spotty": {
+      "phonics": [
+        "spott",
+        "y"
+      ]
+    },
+    "rows": {
+      "phonics": [
+        "r",
+        "ow",
+        "s"
+      ]
+    },
+    "odd": {
+      "phonics": [
+        "o",
+        "dd"
+      ]
+    },
+    "wipe": {
+      "phonics": [
+        "w",
+        "i-e",
+        "p"
+      ]
+    },
+    "grey": {
+      "phonics": [
+        "g",
+        "r",
+        "ey"
+      ]
+    },
+    "bird": {
+      "phonics": [
+        "b",
+        "ir",
+        "d"
+      ]
+    },
+    "stilt": {
+      "phonics": [
+        "s",
+        "t",
+        "i",
+        "l",
+        "t"
+      ]
+    },
+    "machines": {
+      "phonics": [
+        "ma",
+        "chines"
+      ]
+    },
+    "mostly": {
+      "phonics": [
+        "most",
+        "ly"
+      ]
+    },
+    "stays": {
+      "phonics": [
+        "s",
+        "t",
+        "ay",
+        "s"
+      ]
+    },
+    "stripes": {
+      "phonics": [
+        "s",
+        "t",
+        "r",
+        "i-e",
+        "p",
+        "s"
+      ]
+    },
+    "ducks": {
+      "phonics": [
+        "d",
+        "u",
+        "ck",
+        "s"
+      ]
+    },
+    "mine": {
+      "phonics": [
+        "m",
+        "i-e",
+        "n"
+      ]
+    },
+    "row-line": {
+      "phonics": [
+        "r",
+        "ow"
+      ],
+      "say": "roe"
+    },
+    "neither": {
+      "phonics": [
+        "nei",
+        "ther"
+      ]
+    },
+    "greens": {
+      "phonics": [
+        "g",
+        "r",
+        "ee",
+        "n",
+        "s"
+      ]
+    },
+    "blues": {
+      "phonics": [
+        "b",
+        "l",
+        "ue",
+        "s"
+      ]
+    },
+    "drawer": {
+      "phonics": [
+        "draw",
+        "er"
+      ]
+    },
+    "hang": {
+      "phonics": [
+        "h",
+        "a",
+        "ng"
+      ]
+    }
+  },
+  "look": "Soft watercolour and pencil, few objects, simple backgrounds, no letters or numbers anywhere. Use the same characters and lift as Juno and the Lift (see `books/juno-and-the-lift/hero.webp` and its pictures). Juno is seven, with dark brown skin, short curly black hair, a yellow raincoat and red boots. Tuppence is a big, old, shaggy brown dog with a grey face and a red collar; her bell is gone, because Juno gave it away, and she lies on a soft pink pillow in the corner of the lift. The lift is a small wooden room with a brass gate and a brass plate of plain round buttons. On pages 4 to 14 there is one extra button at the top, and this one is knitted, in red wool. The floor of socks is a new world: a huge, quiet, pale blue space, with hundreds of straight washing lines going up and away into the light. On each line hang single socks, every one different, in perfect order of colour and size. It is neat, calm and beautiful. Mr Stilt is a very tall grey heron, thin and tidy, with a long neck, a long yellow beak, kind round eyes and a small bow tie. He always stands on one leg, in one neat black sock, with his other foot tucked up, bare, until the very last page. Juno's best socks are yellow with red spots. The other sock is plain blue.",
+  "pictures": {
+    "p01": "Juno sits on her bed and holds up one yellow sock with red spots. She looks at the empty space beside it. Tuppence lies on the rug.",
+    "p02": "Juno kneels and looks right into Tuppence's wide open mouth. Tuppence sits very still and is very patient, with her tongue out.",
+    "p03": "Close up: Juno's two feet, side by side on the floor. One has a yellow sock with red spots, and one has a plain blue sock. Her red boots stand behind them. Her toes curl up.",
+    "p04": "Inside the lift. Juno has her finger in the air in front of the brass plate. Above the line of five brass buttons is one big, round button, knitted in red wool. Tuppence lies on her pink pillow in the corner.",
+    "p05": "The tall building with its side cut away, like a doll's house. The little lift goes up past each floor: a toaster, a man with a trumpet, a man with a plant, a cat, and Juno's own front door.",
+    "p06": "The open brass gate, seen from behind Juno and Tuppence. Beyond it, hundreds of washing lines with single, different socks go up and away into pale blue light.",
+    "p07": "Juno, big and whole, with her hands held together under her chin and her eyes shining. Round her on plain, pale lines hang single socks in perfect order from white to gold, small to big. This is the title page picture too: keep the space round her simple and pale.",
+    "p08": "Mr Stilt, very tall and straight on his one black-socked leg, bends his long neck down to look at Tuppence. Tuppence wipes one paw on a small mat.",
+    "p09": "Mr Stilt holds one tiny green sock up to the light in the tip of his beak. Behind him, a small round hole like the door of a washing machine lets a stripy sock float in.",
+    "p10": "Juno on tiptoe points to one yellow sock with red spots, hanging in its place between a yellow sock with ducks and a yellow sock with bigger spots.",
+    "p11": "Juno and Mr Stilt, side by side, seen from behind, with their heads on one side in just the same way. Between two yellow socks is one empty peg.",
+    "p12": "Juno sits on the floor and holds out both feet in matching yellow socks with red spots. She wiggles her toes. In her hand is the blue sock. She is beginning to have an idea.",
+    "p13": "Mr Stilt hangs the blue sock between a paler blue one and a darker blue one. Juno moves the next sock along by one peg. Tuppence carries a peg in her mouth.",
+    "p14": "Juno and Tuppence in the lift, looking back. Mr Stilt stands on one leg with his bare yellow foot tucked up under his feathers.",
+    "p15": "Night. Juno, in her pyjamas, looks down into an open drawer, where one blue sock lies alone. A thin line of light falls across it.",
+    "p16": "Mr Stilt stands on two legs for the first time, in two blue socks, looking down at his feet with great surprise and joy. Above him hang the rows of socks, all in order."
+  }
+}
