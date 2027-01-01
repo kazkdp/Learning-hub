@@ -22,6 +22,7 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Exactly Plays Hide and Seek · Year 3 · Strange and funny · Exactly
 - The Hump That Took a Week · Year 3 · Strange and funny · Slow Street
 - The Clock That Ran Backwards · Year 3 · Mysteries
+- I Don't Want to Talk Right Now · Year 3 · Feelings and new places
 
 ## Kas's ideas
 
@@ -64,7 +65,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Way I See It · Year 5 · Feelings and new places
 - A Midsummer Night's Dream, told short · Year 6 · Poems and plays
 - The Gingerbread Man · Reception · Tales everyone knows
-- I Don't Want to Talk Right Now · Year 3 · Feelings and new places
 - The Toughest Animal in the World · Year 4 · The real world
 - The Owl and the Pussy-Cat and Other Old Poems · Year 5 · Poems and plays
 - A New School · Year 6 · Feelings and new places

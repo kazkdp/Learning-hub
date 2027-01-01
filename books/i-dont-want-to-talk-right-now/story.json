@@ -1,0 +1,313 @@
+{
+  "id": "i-dont-want-to-talk-right-now",
+  "title": "I Don't Want to Talk Right Now",
+  "band": "y3",
+  "topic": "Feelings and new places",
+  "cloth": "sage",
+  "coverPage": 9,
+  "endPage": 11,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "I woke up this morning, and there were no words in me.\nIt happens. It's like when you turn on the tap, and there's only a small noise. It doesn't hurt. I'm not cross, and I'm not sad.\nI just haven't got any today.",
+    "I've got a blue stone for days like this.\nI put it on the table, next to the butter. Mum saw it.\n\"Right you are,\" said Mum, and she passed me the toast.",
+    "My cousin Flo is the other way round.\nFlo talks when she's eating. She talks when she's cleaning her teeth. Last summer she fell in the river, and she was still talking when she came up.\nShe had come to stay, and today we were all going to find an otter.",
+    "At the shop, the man leaned over and looked at me.\n\"And what would you like?\" he said. \"Cat got your tongue?\"\nThere wasn't a cat. I had my tongue. I pointed to the cheese rolls, and held up four fingers.\nIt worked very well.",
+    "Flo told everybody on the path about otters.\n\"They're very shy,\" shouted Flo. \"You have to be very, very quiet!\"\nTwo ducks and a heron flew away.",
+    "We looked for a long time.\nWe found a footprint, and it was a dog's. We found a splash, and it was Flo.\n\"There aren't any otters,\" said Flo. \"I called them and called them.\"",
+    "After lunch, they all went to sleep, one after another. Flo was the last. She stopped in the middle of a word.\nI sat down by Mum's feet, where the roots of the tree go down to the water. I held my stone.\nI wasn't looking for anything. I was only looking.",
+    "People think that it's quiet when nobody's talking. It isn't.\nThe river was going round a stone. A bee was inside a flower, and its buzz was smaller in there. The tree was letting go of one leaf.\nThen something went crunch.",
+    "It was on the flat rock, as near to me as the end of my bed.\nIt was long and brown, and very wet. It was eating a fish. It held the fish in both hands, like a cheese roll.",
+    "I didn't move.\nI didn't think, There's an otter. I didn't think in words at all. There was only the otter, and me, and the crunching.\nIts whiskers had drops on the ends. Every drop had a very small river in it.",
+    "Then the otter stopped eating, and it looked at me.\nIt looked for a long time. I know that look. It's how I look at things.\nIt didn't ask me anything, and I didn't have to find an answer.",
+    "It finished the fish. It washed its face, and behind its ears.\nIt slid into the water, and the water closed up, and there wasn't even a splash.",
+    "When Flo woke up, she finished her word.\nThen she looked at me. She looked for longer than she usually looks at anything.\n\"You saw it,\" said Flo.\nI nodded.\nFlo opened her mouth. I could see about a hundred questions in there. I put the blue stone in her hand.",
+    "Flo looked at the stone. She shut her mouth. It took her two tries.\nShe came and sat down next to me on the roots, and we looked at the flat rock together.\nFlo went pink. Flo held on to her own nose. But she didn't say one word.",
+    "The sun went behind the trees. I don't know how long it was.\nAnd then there was a nose. Behind it there was another nose, and then two more, very small.\nFlo took hold of my hand. She squeezed it very hard, and I knew exactly what she was saying.",
+    "The next morning, I woke up, and there were words in me again. There were hundreds.\nI used some of them on Mum, and some on Grandad. I used a lot of them on the man in the shop.",
+    "But I didn't tell anybody everything.\nThere's a bit in the middle, when it looked at me, and I haven't got any words for that.\nI don't think that there are any. I think that's why I didn't need them."
+  ],
+  "layouts": [
+    "right",
+    "inset",
+    "left",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "right",
+    "left",
+    "inset",
+    "centre",
+    "left",
+    "right",
+    "left",
+    "inset",
+    "right"
+  ],
+  "newWords": {
+    "words": {
+      "phonics": [
+        "w",
+        "or",
+        "d",
+        "s"
+      ]
+    },
+    "hurt": {
+      "phonics": [
+        "h",
+        "ur",
+        "t"
+      ]
+    },
+    "cross": {
+      "phonics": [
+        "c",
+        "r",
+        "o",
+        "ss"
+      ]
+    },
+    "butter": {
+      "phonics": [
+        "butt",
+        "er"
+      ]
+    },
+    "passed": {
+      "phonics": [
+        "p",
+        "a",
+        "ss",
+        "ed"
+      ]
+    },
+    "cousin": {
+      "phonics": [
+        "cous",
+        "in"
+      ]
+    },
+    "flo": {
+      "phonics": [
+        "f",
+        "l",
+        "o"
+      ]
+    },
+    "talks": {
+      "phonics": [
+        "t",
+        "al",
+        "k",
+        "s"
+      ]
+    },
+    "cleaning": {
+      "phonics": [
+        "clean",
+        "ing"
+      ]
+    },
+    "teeth": {
+      "phonics": [
+        "t",
+        "ee",
+        "th"
+      ]
+    },
+    "otter": {
+      "phonics": [
+        "ott",
+        "er"
+      ]
+    },
+    "tongue": {
+      "phonics": [
+        "t",
+        "ongue"
+      ]
+    },
+    "otters": {
+      "phonics": [
+        "ott",
+        "ers"
+      ]
+    },
+    "shy": {
+      "phonics": [
+        "sh",
+        "y"
+      ]
+    },
+    "ducks": {
+      "phonics": [
+        "d",
+        "u",
+        "ck",
+        "s"
+      ]
+    },
+    "heron": {
+      "phonics": [
+        "her",
+        "on"
+      ]
+    },
+    "footprint": {
+      "phonics": [
+        "foot",
+        "print"
+      ]
+    },
+    "dog's": {
+      "phonics": [
+        "d",
+        "o",
+        "g",
+        "'s"
+      ]
+    },
+    "aren't": {
+      "phonics": [
+        "are",
+        "n't"
+      ]
+    },
+    "roots": {
+      "phonics": [
+        "r",
+        "oo",
+        "t",
+        "s"
+      ]
+    },
+    "nobody's": {
+      "phonics": [
+        "no",
+        "bod",
+        "y's"
+      ]
+    },
+    "buzz": {
+      "phonics": [
+        "b",
+        "u",
+        "zz"
+      ]
+    },
+    "letting": {
+      "phonics": [
+        "lett",
+        "ing"
+      ]
+    },
+    "rock": {
+      "phonics": [
+        "r",
+        "o",
+        "ck"
+      ]
+    },
+    "crunching": {
+      "phonics": [
+        "crunch",
+        "ing"
+      ]
+    },
+    "whiskers": {
+      "phonics": [
+        "whis",
+        "kers"
+      ]
+    },
+    "washed": {
+      "phonics": [
+        "w",
+        "a",
+        "sh",
+        "ed"
+      ]
+    },
+    "face": {
+      "phonics": [
+        "f",
+        "a-e",
+        "c"
+      ]
+    },
+    "usually": {
+      "phonics": [
+        "u",
+        "su",
+        "al",
+        "ly"
+      ]
+    },
+    "looks": {
+      "phonics": [
+        "l",
+        "oo",
+        "k",
+        "s"
+      ]
+    },
+    "questions": {
+      "phonics": [
+        "ques",
+        "tions"
+      ]
+    },
+    "tries": {
+      "phonics": [
+        "t",
+        "r",
+        "ie",
+        "s"
+      ]
+    },
+    "squeezed": {
+      "phonics": [
+        "s",
+        "qu",
+        "ee",
+        "z",
+        "ed"
+      ]
+    },
+    "hundreds": {
+      "phonics": [
+        "hun",
+        "dreds"
+      ]
+    },
+    "lot": {
+      "phonics": [
+        "l",
+        "o",
+        "t"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, for a child of about eight: full of character, never babyish. Simple backgrounds, no readable letters or numbers anywhere. Quiet and full of light: a summer river with long grass, willow trees and clear brown water. The girl who tells the story is Etta. She is eight, with pale skin, freckles, short fair hair tucked behind her ears, a faded green T-shirt, rolled-up trousers and bare feet. She often rolls a smooth blue stone, as big as an egg, in one hand. She is calm and interested, never sad: this is a good day. Her cousin Flo is seven, with brown skin, a big cloud of curly hair, a bright orange swimming costume and a mouth that is nearly always open. Flo is funny and kind, never a nuisance. Mum has fair hair in a messy bun and a straw hat. Grandad is tall, with brown skin, a grey beard and a fishing hat. A grown-up is always near the river, and can be seen in every picture with water in it until page 9. The otter is a real otter: brown, sleek and whiskery, never a cartoon.",
+  "pictures": {
+    "p01": "Early light in a small bedroom. Etta lies on her back with her hands behind her head, looking up at a patch of sun on the ceiling. She is peaceful. A smooth blue stone is on the chair by her bed.",
+    "p02": "Close up: a smooth blue stone on a breakfast table, next to the butter dish. Mum's hand holds out a plate of toast, and Etta's hand takes it.",
+    "p03": "Flo at the breakfast table in an orange swimming costume, talking, with toast in one hand and a toothbrush in the other. Grandad and Mum listen. Etta eats her toast and nearly smiles.",
+    "p04": "A small village shop. Etta points to a basket of cheese rolls with one hand and holds up four fingers on the other. The shopkeeper, with a big moustache, looks puzzled. Flo is talking to the apples.",
+    "p05": "Mum, Grandad, Flo and Etta walk in a line along a path through long grass. Flo, in front, has her arms up and her mouth wide open. Two ducks and a tall grey heron fly off over the trees.",
+    "p06": "Flo stands in the shallow water up to her knees with her hands round her mouth, calling. Grandad sits on the bank close by with his feet in the water. Etta bends down to look at a print in the mud.",
+    "p07": "Under a big willow tree. Grandad has his hat over his face. Flo is asleep on her back with her mouth open. Mum sits against the tree with a book, just dozing. Beside her feet, Etta sits on the thick roots with her knees up.",
+    "p08": "Close to the water: a foxglove with a bee just going in, a smooth stone with the river folding round it, and one yellow leaf in the air. At the edge, Etta's face, listening.",
+    "p09": "A wide, calm view of the river, with pale sky and leaves at the top. On a flat rock in the middle sits an otter, wet and shining, with a fish in its paws. At the side, very still, is Etta. This is the title page picture too.",
+    "p10": "Very close: the otter's face, with every whisker, and a bright drop of water on the end of each one.",
+    "p11": "Etta and the otter, close and large, on plain cream with a little bit of brown water between them, look at each other. They have just the same expression: calm, careful, and very interested.",
+    "p12": "The otter going under, just its back and its long tail in a smooth curve, and a few round rings spreading out on the water.",
+    "p13": "Flo, with grass in her hair, sits up and stares at Etta. Etta, with shining eyes, puts the smooth blue stone into Flo's open hand.",
+    "p14": "Etta and Flo side by side on the roots, with Mum close behind them, awake now and watching the water too. Flo's cheeks are puffed out and she holds the stone tight in both hands. Etta is calm.",
+    "p15": "Evening light on the river. Four otters swim past in a line, a big one, another big one and two tiny ones, each with a V of gold water behind it. In the front, two small hands hold on tight.",
+    "p16": "Etta in the village shop, talking, with her hands held apart to show how long something was. The shopkeeper leans on his arms and listens, amazed. Flo stands beside her, and lets her talk.",
+    "p17": "Etta sits on her bedroom windowsill, inside the closed window, with the blue stone in her hand, looking out at the river far away in the evening. Near the flat rock there is one small ring on the water."
+  }
+}
