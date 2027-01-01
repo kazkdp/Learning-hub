@@ -23,13 +23,13 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - The Hump That Took a Week · Year 3 · Strange and funny · Slow Street
 - The Clock That Ran Backwards · Year 3 · Mysteries
 - I Don't Want to Talk Right Now · Year 3 · Feelings and new places
+- How a Lift Knows Where to Stop · Year 3 · The real world
 
 ## Kas's ideas
 
 ## From the plan
 
 - Spin! · Reception · Strange and funny
-- How a Lift Knows Where to Stop · Year 3 · The real world
 - The Locked Room · Year 5 · Mysteries · Idris
 - Pip and the Jam Feet · Reception · Everyday stories · Pip
 - Frog and Owl and the Perfect Puddle · Year 3 · Poems and plays · Frog and Owl

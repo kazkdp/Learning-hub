@@ -1,0 +1,354 @@
+{
+  "id": "how-a-lift-knows-where-to-stop",
+  "title": "How a Lift Knows Where to Stop",
+  "band": "y3",
+  "topic": "The real world",
+  "cloth": "blue",
+  "coverPage": 5,
+  "endPage": 14,
+  "voice": "en-GB-Chirp3-HD-Sulafat",
+  "pages": [
+    "Grandad was eighty, and the party was on the seventh floor. Uncle Ray lived on the second floor, and he had made the cake.\nIt was a very big cake. He put it in the lift, on a stool. Then he remembered the balloons, and he went back to get them.\nThe doors shut behind him.",
+    "Upstairs, somebody had pressed the button. So up went the cake, past the third floor, and then...\nNothing.\nIt didn't go ding. It didn't go up, and it didn't come down. It just stopped.\n\"It's lost!\" said Uncle Ray.",
+    "Bernie came in a van. She was a lift engineer, and she had a hard hat and a very heavy bag.\n\"Is there anybody in it?\" she said.\n\"Only a cake,\" said Tess.\n\"Good,\" said Bernie. \"Cakes don't mind waiting.\"",
+    "They went up to the fourth floor. Only an engineer may go behind the doors of a lift, because there's a deep, dark drop in there, and big things move in it. Bernie had a special key, and a strong belt with a rope.\nBut she gave Tess a phone. \"I've got a camera on my hat,\" said Bernie. \"You can see what I see.\"",
+    "Tess saw the dark. Then Bernie's light came on, and Tess saw the top of the lift.\nIt was a dusty metal box, hanging in a very tall, thin room. Six steel ropes went up from it, as thick as Tess's thumb.\n\"Any one of those could hold it all by itself,\" said Bernie. \"We use six.\"",
+    "\"The ropes go up, and over a big wheel at the top,\" said Bernie, \"and they come down again on the other side. And look what's on the other end.\"\nIt was a stack of heavy metal blocks, as tall as a door.\n\"When the lift goes up, the weight goes down. It's like a seesaw. So the motor hardly has to work at all.\"",
+    "\"What if it falls?\" said Uncle Ray. He had his hands over his eyes.\n\"It can't,\" said Bernie. \"There's another little wheel, and all it does is watch the speed. If the lift goes too fast, the wheel locks, and big metal jaws bite on to the rails. It stops. It works even if there's no electricity.\"",
+    "\"So how does it know where it is?\" said Tess. She had always wanted to know.\nBernie's light went slowly down the wall. A long, thin tape ran from the very top to the very bottom, and it was full of tiny holes.\n\"It counts,\" said Bernie.",
+    "A small box on the lift had an eye in it. When the lift moved, the eye counted the holes going by, so it always knew how high it was. Near the right floor, it slowed down, until the two floors were level and you couldn't even feel the step.\nTess counted stairs. She had never told anybody. She liked that little box very much.",
+    "\"Then it isn't lost,\" said Tess.\n\"Lifts never are,\" said Bernie. \"It knows exactly where it is. It's between the third floor and the fourth.\"\n\"So what's it waiting for?\"\n\"Ah,\" said Bernie. \"That's the right question.\"",
+    "\"There's a door on every floor,\" said Bernie, \"and there's a lock on every door. A lift won't move until every one of them is shut. If one door opens, even by a crack, it stops dead.\"\n\"So one of the doors isn't shut,\" said Tess.\n\"But which one? I can't see it from in here.\"",
+    "Tess could find out. She didn't have to touch anything. She only had to look.\nShe went down to the street and began at the bottom.\nThe street door was shut, all the way.\nThe first floor was shut, all the way.\nAnd on the second floor, where the cake had got in, there was a line of dark, as thin as a pencil.",
+    "She got down on her knees, and looked along the floor, and kept her hands to herself.\nDoors slide along a groove, like a toy train on a track. And in the groove, right in the corner, there was something small and blue.\n\"Bernie,\" said Tess into the phone, \"I know what it's waiting for.\"",
+    "It had dropped off the cake when Uncle Ray went in. The door had shut on it, and it was nearly shut, but not quite. Then the lift had shaken it, and the lock had let go.\nBernie came round, and took it out with a long pair of pliers.\nClick, went the door.\nAnd somewhere inside the wall, something began to hum.",
+    "First, Bernie made the lift come down to them, as slowly as a snail, and checked every door.\nThe two floors met. Ding!\nThere sat the cake. Not one bit of icing had moved.\nIt had eight small holes in the top, and only seven candles. Tess put the last one in.",
+    "They all went up together. To anybody else, it was just a lift.\nBut Tess knew. Behind the wall, the ropes were running over the wheel. The weight was coming down as they went up. And a small eye was counting the holes, and it was nearly there, and now it was slowing down...\nDing.",
+    "Grandad blew out all eight candles.\n\"You took your time,\" he said.\n\"The lift had to stop,\" said Tess. \"It was waiting for the last candle.\"\nAnd that was true. Every time you ride in a lift, it has checked every door, on every floor, before it takes you anywhere."
+  ],
+  "layouts": [
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "right",
+    "left",
+    "inset",
+    "right",
+    "left",
+    "inset-right",
+    "left",
+    "right",
+    "inset",
+    "left",
+    "right"
+  ],
+  "newWords": {
+    "eighty": {
+      "phonics": [
+        "eigh",
+        "ty"
+      ]
+    },
+    "party": {
+      "phonics": [
+        "par",
+        "ty"
+      ]
+    },
+    "uncle": {
+      "phonics": [
+        "un",
+        "cle"
+      ]
+    },
+    "ray": {
+      "phonics": [
+        "r",
+        "ay"
+      ]
+    },
+    "stool": {
+      "phonics": [
+        "s",
+        "t",
+        "oo",
+        "l"
+      ]
+    },
+    "remembered": {
+      "phonics": [
+        "re",
+        "mem",
+        "bered"
+      ]
+    },
+    "balloons": {
+      "phonics": [
+        "bal",
+        "loons"
+      ]
+    },
+    "bernie": {
+      "phonics": [
+        "ber",
+        "nie"
+      ]
+    },
+    "engineer": {
+      "phonics": [
+        "en",
+        "gi",
+        "neer"
+      ]
+    },
+    "tess": {
+      "phonics": [
+        "t",
+        "e",
+        "ss"
+      ]
+    },
+    "cakes": {
+      "phonics": [
+        "c",
+        "a-e",
+        "k",
+        "s"
+      ]
+    },
+    "deep": {
+      "phonics": [
+        "d",
+        "ee",
+        "p"
+      ]
+    },
+    "special": {
+      "phonics": [
+        "spe",
+        "cial"
+      ]
+    },
+    "rope": {
+      "phonics": [
+        "r",
+        "o-e",
+        "p"
+      ]
+    },
+    "camera": {
+      "phonics": [
+        "cam",
+        "er",
+        "a"
+      ]
+    },
+    "bernie's": {
+      "phonics": [
+        "ber",
+        "nie's"
+      ]
+    },
+    "dusty": {
+      "phonics": [
+        "dust",
+        "y"
+      ]
+    },
+    "hanging": {
+      "phonics": [
+        "hang",
+        "ing"
+      ]
+    },
+    "ropes": {
+      "phonics": [
+        "r",
+        "o-e",
+        "p",
+        "s"
+      ]
+    },
+    "tess's": {
+      "phonics": [
+        "tess",
+        "'s"
+      ]
+    },
+    "those": {
+      "phonics": [
+        "th",
+        "o-e",
+        "s"
+      ]
+    },
+    "stack": {
+      "phonics": [
+        "s",
+        "t",
+        "a",
+        "ck"
+      ]
+    },
+    "seesaw": {
+      "phonics": [
+        "see",
+        "saw"
+      ]
+    },
+    "motor": {
+      "phonics": [
+        "mo",
+        "tor"
+      ]
+    },
+    "locks": {
+      "phonics": [
+        "l",
+        "o",
+        "ck",
+        "s"
+      ]
+    },
+    "jaws": {
+      "phonics": [
+        "j",
+        "aw",
+        "s"
+      ]
+    },
+    "bite": {
+      "phonics": [
+        "b",
+        "i-e",
+        "t"
+      ]
+    },
+    "electricity": {
+      "phonics": [
+        "e",
+        "lec",
+        "tric",
+        "i",
+        "ty"
+      ]
+    },
+    "holes": {
+      "phonics": [
+        "h",
+        "o-e",
+        "l",
+        "s"
+      ]
+    },
+    "level": {
+      "phonics": [
+        "lev",
+        "el"
+      ]
+    },
+    "lifts": {
+      "phonics": [
+        "l",
+        "i",
+        "f",
+        "t",
+        "s"
+      ]
+    },
+    "between": {
+      "phonics": [
+        "be",
+        "tween"
+      ]
+    },
+    "won't": {
+      "phonics": [
+        "w",
+        "o",
+        "n't"
+      ]
+    },
+    "dead": {
+      "phonics": [
+        "d",
+        "ea",
+        "d"
+      ]
+    },
+    "groove": {
+      "phonics": [
+        "g",
+        "r",
+        "oo",
+        "ve"
+      ]
+    },
+    "pliers": {
+      "phonics": [
+        "pli",
+        "ers"
+      ]
+    },
+    "candles": {
+      "phonics": [
+        "can",
+        "dles"
+      ]
+    },
+    "running": {
+      "phonics": [
+        "runn",
+        "ing"
+      ]
+    },
+    "counting": {
+      "phonics": [
+        "count",
+        "ing"
+      ]
+    },
+    "slowing": {
+      "phonics": [
+        "slow",
+        "ing"
+      ]
+    },
+    "candle": {
+      "phonics": [
+        "can",
+        "dle"
+      ]
+    },
+    "ride": {
+      "phonics": [
+        "r",
+        "i-e",
+        "d"
+      ]
+    }
+  },
+  "look": "Watercolour and pencil, for a child of about eight: full of character, never babyish. Simple backgrounds, no readable letters or numbers anywhere. True and exciting: every machine must be correct. An ordinary modern block of flats with a street floor and seven floors above it, and one plain steel lift with sliding doors. Clean, warm colours. Tess is eight, with pale skin, red hair in a ponytail, glasses, and a blue party dress with trainers. Uncle Ray is large and worried, with a ginger beard, a shirt with pineapples on it, and a party hat. Bernie, the lift engineer, is a Black woman of about fifty, with short grey hair, orange overalls, a hard hat, a harness, a head torch and a heavy bag of tools. Grandad is very old and thin, in a wheelchair, with a bow tie. The cake is round, with three layers, white icing and seven small blue candles (an eighth is missing). Nobody is ever inside the lift when it is stuck. Only Bernie goes behind the doors, and she always wears her hard hat and harness. Tess never touches the lift doors. Tess sees what Bernie sees on the screen of a phone. Floors have no numbers on them: each has a door of its own colour.",
+  "pictures": {
+    "p01": "A green landing. Uncle Ray, with his arms up in horror, turns round too late, with balloons in his hand. Through the last narrow gap of the closing lift doors we can see a huge white cake on a stool, all alone.",
+    "p02": "The building with its side cut away, like a doll's house. People in party hats wait on the top floor. Uncle Ray and Tess look up the stairs. In the tall shaft, the lift has stopped between two floors, with the cake inside.",
+    "p03": "Bernie, big and whole, on plain cream, in orange overalls, puts down her heavy tool bag on the landing and shakes hands with Tess. Uncle Ray, behind them, bites his party hat.",
+    "p04": "Tess sits on the stairs, well away from the lift, with a phone in both hands. Bernie, behind a yellow safety barrier, clips a rope to her harness. There is a small camera on her hard hat.",
+    "p05": "The inside of the lift shaft, seen from above: a tall, thin, dark room, with steel rails up its sides. Bernie, in her harness, stands on the top of the lift with her light on. Six steel ropes go up past her into the dark. This is the title page picture too.",
+    "p06": "A clear drawing of the whole machine from the side: the lift on one end of the ropes, a large wheel at the top, and a tall stack of metal blocks on the other end, hanging lower down. A small seesaw is drawn beside it.",
+    "p07": "Close up: strong metal jaws close tight on a shining steel rail. In a small round picture beside it, a little wheel with two small weights on it spins at the top of the shaft.",
+    "p08": "In Bernie's beam of light: a long, thin steel tape with a neat row of small holes runs down the wall of the shaft. A small black box on the side of the lift sits round the tape, like a finger and thumb.",
+    "p09": "Tess on the stairs, holding the phone close, with its light on her face and a small, private smile. On the screen is the little black box on its tape.",
+    "p10": "On the phone screen, Bernie's smiling face, upside down, as she leans over with her head torch on. Tess looks back at her, very serious. Uncle Ray leans in with his balloons.",
+    "p11": "The tall shaft from top to bottom, with a row of closed doors going up one side like the buttons on a coat. Bernie, tiny, shines her light up and down them.",
+    "p12": "Three landings, one above another, joined by stairs. Tess stands on the third one up, by a green wall, with her hands behind her back, looking at the lift doors. Between them is one thin black line.",
+    "p13": "Very close to the floor: the metal groove under the lift doors. Wedged in one corner is a small blue birthday candle. Tess's eye, behind her glasses, is just above the floor, looking along it.",
+    "p14": "Bernie, kneeling on the landing with her pliers, holds up one tiny blue candle. Tess and Uncle Ray look at it, amazed. Behind them, the lift doors are shut tight.",
+    "p15": "The open lift, full of light. The great white cake sits perfectly on its stool. Tess, on tiptoe, puts the eighth blue candle into its hole. Bernie packs her bag, and Uncle Ray wipes his eyes on a balloon.",
+    "p16": "The lift with its walls drawn as if they were glass: Tess, Bernie, Uncle Ray and the cake ride up. Round them we can see the ropes, the rails, the tape, and the stack of weights just going past on its way down.",
+    "p17": "A happy, crowded party on the top floor, with the lights of the town in the window. Grandad, in his wheelchair, blows out the candles. Tess stands next to him. Bernie, still in her hard hat, has the biggest piece of cake."
+  }
+}
