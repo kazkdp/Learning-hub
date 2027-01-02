@@ -5,7 +5,20 @@
   "topic": "Mysteries",
   "series": "Ben",
   "cloth": "sage",
-  "coverPage": 13,
+  "coverPage": 3,
+  "cover": {
+    "page": 3,
+    "ground": "#742538",
+    "ink": "#FFF0BE",
+    "title": [
+      "The Missing",
+      "Key"
+    ],
+    "letters": "classic",
+    "zoom": 1.28,
+    "x": 0.5,
+    "y": 0.36
+  },
   "endPage": 15,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [

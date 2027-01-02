@@ -367,6 +367,20 @@
       "series": "Exactly",
       "cover": "books/exactly-makes-breakfast/cover.webp",
       "book": "books/exactly-makes-breakfast/book.json"
+    },
+    {
+      "id": "the-missing-key",
+      "title": "The Missing Key",
+      "band": "y2",
+      "pageCount": 16,
+      "topic": "Mysteries",
+      "cloth": "sage",
+      "ground": "#742538",
+      "ink": "#FFF0BE",
+      "endPage": 15,
+      "series": "Ben",
+      "cover": "books/the-missing-key/cover.webp",
+      "book": "books/the-missing-key/book.json"
     }
   ]
 }
