@@ -12,9 +12,10 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
+- The Missing Key · Year 2 · Mysteries · Ben · Antigravity, 2 Jan 2027
+
 ## Story ready
 
-- The Missing Key · Year 2 · Mysteries · Ben
 - The Floor of Odd Socks · Year 2 · Strange and funny · Juno and the Lift
 - Mrs Puddock's Midnight Customer · Year 2 · Strange and funny · Mrs Puddock's Mud Shop
 - The Emperor's New Clothes · Year 2 · Tales everyone knows
