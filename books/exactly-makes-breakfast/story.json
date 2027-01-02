@@ -6,6 +6,25 @@
   "series": "Exactly",
   "cloth": "gold",
   "coverPage": 3,
+  "cover": {
+    "page": 3,
+    "ground": "#1E5B4C",
+    "ink": "#FFE89E",
+    "title": [
+      "Exactly Makes",
+      "Breakfast"
+    ],
+    "letters": "poster",
+    "zoom": 1.26,
+    "x": 0.47,
+    "y": 0.39,
+    "holes": [
+      [
+        0.5,
+        0.72
+      ]
+    ]
+  },
   "endPage": 13,
   "voice": "en-GB-Chirp3-HD-Sulafat",
   "pages": [

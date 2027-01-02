@@ -353,6 +353,20 @@
       "series": "Idris",
       "cover": "books/the-quiet-witness/cover.webp",
       "book": "books/the-quiet-witness/book.json"
+    },
+    {
+      "id": "exactly-makes-breakfast",
+      "title": "Exactly Makes Breakfast",
+      "band": "y2",
+      "pageCount": 15,
+      "topic": "Strange and funny",
+      "cloth": "gold",
+      "ground": "#1E5B4C",
+      "ink": "#FFE89E",
+      "endPage": 13,
+      "series": "Exactly",
+      "cover": "books/exactly-makes-breakfast/cover.webp",
+      "book": "books/exactly-makes-breakfast/book.json"
     }
   ]
 }

@@ -12,8 +12,6 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 
 ## Being made now
 
-- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly · Antigravity, 1 Jan 2027
-
 ## Story ready
 
 - The Missing Key · Year 2 · Mysteries · Ben
@@ -122,3 +120,4 @@ One list for everybody, so no book is made twice. **Only a book under "Story rea
 - Ten Minutes to Space · Year 5 · The real world · Antigravity, 1 Jan 2027
 - The Baker Who Raised a City · Year 6 · Strange and funny · Antigravity, 1 Jan 2027
 - The Quiet Witness · Year 6 · Mysteries · Idris · Antigravity, 1 Jan 2027
+- Exactly Makes Breakfast · Year 2 · Strange and funny · Exactly · Antigravity, 1 Jan 2027
